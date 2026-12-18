@@ -2,41 +2,41 @@
   "schema_version": 1,
   "vanadium": {
     "repository": "https://github.com/GrapheneOS/Vanadium.git",
-    "tag": "159.0.8154.58.0",
-    "tag_object": "5351876bf5400a189c6a862cae2c4022aa52f6b2",
-    "commit": "f776abbd70ba23ec3f1b4943254455f288e70e02",
-    "tagged_at_utc": "2026-12-09T04:32:48Z",
+    "tag": "159.0.8154.112.0",
+    "tag_object": "9e41aa00294540698a41211287c67a04c74e287b",
+    "commit": "112d89e35f651ac4d3b46d59cca592cb63f26e75",
+    "tagged_at_utc": "2026-12-18T06:51:14Z",
     "patch_count": 313,
-    "patch_series_sha256": "786a64f4a9e32a417cb4ba54d778e86e08a4cc2445196bf0d6d716d7f89c4662",
-    "args_gn_sha256": "bd52259dff9e8a6763a56ee5680172b1777af0ad88022b0ef37ff07b72217cac",
+    "patch_series_sha256": "ec9f28baa25530dcb1663b55f927d3b71ac2b563cc0843b53e9bb8e9b533d165",
+    "args_gn_sha256": "bf34dea242e20879bcae76b527ffc778d82963992663ffcb151eb718a6c099a5",
     "gclient_sha256": "4e53378bd2164bd501fb2f296b24637fe82e47b126ad01741ea1df20b0200bc5"
   },
   "vanadium_config": {
     "package": "app.vanadium.config",
-    "version_code": 229,
-    "version_name": "229",
-    "url": "https://apps.grapheneos.org/packages/app.vanadium.config/229/base.apk",
-    "sha256": "00c68f7dd36e52bb0381d02f2c3599bfb5221cdd23c0600c5bc4a7786c0dfb9b",
-    "size": 11737239,
+    "version_code": 231,
+    "version_name": "231",
+    "url": "https://apps.grapheneos.org/packages/app.vanadium.config/231/base.apk",
+    "sha256": "180d66d9f5a02f5efb356973e8c5c7da0a26c52dd9874c74218e16d9e32f8249",
+    "size": 11790487,
     "cert_sha256": "c6adb8b83c6d4c17d292afde56fd488a51d316ff8f2c11c5410223bff8a7dbb3",
     "source": "GrapheneOS app repository",
-    "source_revision": "159.0.8154.58.0",
+    "source_revision": "159.0.8154.112.0",
     "source_lists_count": 21,
     "source_lists_sha256": "d48297be7e809a8945e2e8593322ccd8a2ca942a486f46872a65fcb9497aaee7",
     "source_lists_note": "Upstream Vanadium downloads these lists from mutable URLs and gitignores them. Graphite now fixes the lists explicitly in config/filter-lists.lock.json and compiles them with the original Vanadium tools; see docs/CONFIG-BUILD.md.",
     "note": "Official comparison artifact retained for provenance/diff review only. Graphite no longer embeds these bytes; the APK contains self-compiled resources from config/filter-lists.lock.json."
   },
   "chromium": {
-    "tag": "159.0.8154.58",
-    "commit": "dddaafb376caed960222ec039fe068737c3bb2db",
+    "tag": "159.0.8154.112",
+    "commit": "320e043c27115e490236803d38a3bac84239eff5",
     "repository": "https://chromium.googlesource.com/chromium/src.git"
   },
   "chrome_android": {
-    "version_at_pin": "159.0.8154.58",
-    "released_at_utc": "2026-12-02T19:16:50Z",
-    "latest_observed_version": "159.0.8154.58",
-    "latest_observed_at_utc": "2026-12-02T19:16:50Z",
-    "latest_observed_note": "Chrome for Android 159.0.8154.58 was observed as stable on 2026-12-02; this update targets the corresponding Vanadium 159.0.8154.58.0 tag."
+    "version_at_pin": "159.0.8154.112",
+    "released_at_utc": "2026-12-17T21:01:56Z",
+    "latest_observed_version": "159.0.8154.112",
+    "latest_observed_at_utc": "2026-12-17T21:01:56Z",
+    "latest_observed_note": "Chrome for Android 159.0.8154.112 was observed on 2026-12-17; this update targets the corresponding Vanadium 159.0.8154.112.0 tag."
   },
   "authenticity": {
     "grapheneos_allowed_signers_url": "https://grapheneos.org/allowed_signers",
@@ -53,14 +53,14 @@
     "minimum_android_note": "Confirmed from the built APK manifest: minSdkVersion 34 (Android 14). Installation was verified on Android 14 with the development-signed Graphite build (158.0.8127.107.4)."
   },
   "graphite_config": {
-    "resource_revision": "2026-12-09.1",
-    "config_schema_version": 229,
+    "resource_revision": "2026-12-19.1",
+    "config_schema_version": 231,
     "source_lock": "config/filter-lists.lock.json",
-    "source_lock_sha256": "893a2202500f88a20e1d32e1d95f9444e440611b3951b402c6f441b89f2272c4",
+    "source_lock_sha256": "e3e0f1d92303a4685580e23069bee9f0374a12b87cfd47ad31d4ba0c528f3e9b",
     "source_snapshot_dir": "config/filter-lists",
     "assets_count": 22,
     "compiler": "scripts/build-config.sh",
     "reproducibility": "scripts/verify-config-reproducibility.sh",
-    "note": "Self-compiled with the upstream Vanadium ruleset_converter and Config generator from fixed local lists. The upstream Config schema version is 229; the Graphite resource revision is separate."
+    "note": "Self-compiled with the upstream Vanadium ruleset_converter and Config generator from fixed local lists. The upstream Config schema version is 231; the Graphite resource revision is separate."
   }
 }
