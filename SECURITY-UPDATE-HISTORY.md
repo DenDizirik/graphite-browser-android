@@ -17,11 +17,12 @@ abandoning the Vanadium patch stack; the delay is reported below.
 
 | Chromium | Chrome Stable | Vanadium | Graphite | vs Chrome | vs Vanadium | Build | Tests | Notes |
 |---|---|---|---|---|---|---|---|---|
+| 159.0.8154.112 | 2026-12-17 21:01 UTC | 159.0.8154.112.0 | — | — | — | not-built | untested | 159.0.8154.112 update in progress; unsigned build prepared on CachyOS, not yet signed or published. |
 | 159.0.8154.58 | 2026-12-09 01:45 UTC | 159.0.8154.58.0 | 159.0.8154.58.14 · 2026-12-09 14:26 UTC | 12h 41m | 9h 53m | success | partial | Full stable announcement 2026-12-09T01:45:15Z (early stable 2026-12-02). Chromium 159.0.8154.58; Vanadium 159.0.8154.58.0; self-compiled Config schema 229 revision 2026-12-09.1; exact signed APK runtime checks passed for content filter, OOPIF, Wasm and renderer seccomp; full tracker/network/MTE not run. |
 | 159.0.8154.33 | 2026-11-24 18:12 UTC (early) | pending upstream | — | — | — | not-built | untested |  |
 | 159.0.8154.18 | 2026-11-18 22:00 UTC (early) | pending upstream | — | — | — | not-built | untested |  |
 | 158.0.8127.108 | 2026-12-02 19:16 UTC (early) | pending upstream | — | — | — | not-built | untested |  |
-| 158.0.8127.107 | 2026-12-01 20:15 UTC | 158.0.8127.107.0 | 158.0.8127.107.13 · 2026-12-08 20:59 UTC | 7d 0h | 6d 21h | success | partial | First release with package ID app.graphitebrowser.android; self-compiled Config assets; build/verify passed; runtime device test for this exact APK not run. |
+| 158.0.8127.107 | 2026-12-01 20:15 UTC | 158.0.8127.107.0 | 158.0.8127.107.13 · 2026-12-08 20:59 UTC | 7d 0h | 6d 21h | success | partial | First release with package ID app.graphitebrowser.android; self-compiled Config assets; build/verify passed; the exact .13 APK was later runtime-tested in the secondary TECNO profile for content filtering, OOPIF, Wasm and seccomp. |
 | 158.0.8127.107 | 2026-12-01 20:15 UTC | 158.0.8127.107.0 | 158.0.8127.107.9 · 2026-12-08 07:13 UTC | 6d 10h | 6d 7h | success | partial | Published single-APK release with official Config 228 assets; later replaced by self-compiled Config in the unpublished .11 candidate. |
 | 158.0.8127.107 | 2026-12-01 20:15 UTC | 158.0.8127.107.0 | 158.0.8127.107.7 · 2026-12-07 12:16 UTC | 5d 16h | 5d 12h | success | partial | Single bundled-config APK; base subresource filtering and cross-site OOPIF verified in controlled local tests; regional lists, tracker coverage, JITless/Wasm, broader process swap and MTE remain unverified. |
 | 158.0.8127.94 | 2026-12-01 19:49 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
@@ -56,9 +57,8 @@ abandoning the Vanadium patch stack; the delay is reported below.
 | 156.0.8078.39 | 2026-10-14 16:53 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
 | 156.0.8078.25 | 2026-10-07 21:08 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
 | 155.0.8059.88 | 2026-10-22 20:51 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
-| 155.0.8059.87 | 2026-10-20 17:04 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
 
-Entries shown: 40 of 339. Full data: `data/security-updates.json`.
+Entries shown: 40 of 340. Full data: `data/security-updates.json`.
 
 ## Delay summary
 

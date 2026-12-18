@@ -2,14 +2,14 @@
 
 Graphite compiles the 22 content-blocking resources itself with the original
 Vanadium tools from the fixed lists in `config/filter-lists/`. These are **not**
-a byte-for-byte copy of the official Vanadium Config 229 APK.
+a byte-for-byte copy of the official Vanadium Config 231 APK.
 
 ## Resource identity
 
-- Graphite resource revision: `2026-12-09.1`
-- Upstream Config schema version: `229`
-- Upstream Vanadium tag: `159.0.8154.58.0`
-- Upstream Vanadium commit: `f776abbd70ba23ec3f1b4943254455f288e70e02`
+- Graphite resource revision: `2026-12-19.1`
+- Upstream Config schema version: `231`
+- Upstream Vanadium tag: `159.0.8154.112.0`
+- Upstream Vanadium commit: `112d89e35f651ac4d3b46d59cca592cb63f26e75`
 - Source lock: `config/filter-lists.lock.json`
 - Compile: `scripts/build-config.sh`
 - Reproducibility: `scripts/verify-config-reproducibility.sh` (22/22 byte-identical)
@@ -76,12 +76,13 @@ generator hashes are recorded in the compiled manifest. Normal builds do not
 fetch list URLs; `scripts/update-filter-lists.sh --fetch` is the only explicit
 update operation.
 
-## Relationship to official Config 229
+## Relationship to official Config 231
 
-The official Config 229 APK remains a comparison artifact. In the pre-rebuild
-comparison, `proto_config.pb2` matched exactly, 10 of 21 self-compiled rulesets
-matched, and 11 differed; the differences reflect list updates. The earlier
-228 comparison matched 11 of 21 before the Bulgarian list replacement. Graphite
-identifies its resources by their own hashes and resource revision and does not
-call them an official Config copy.
+The official Config 231 APK remains a comparison artifact and is not embedded.
+In the earlier pre-rebuild comparison with official Config 229,
+`proto_config.pb2` matched exactly, 10 of 21 self-compiled rulesets matched, and
+11 differed; the differences reflected list updates. The earlier 228 comparison
+matched 11 of 21 before the Bulgarian list replacement. No new byte-for-byte
+comparison with Config 231 is claimed. Graphite identifies its resources by
+their own hashes and resource revision.
 

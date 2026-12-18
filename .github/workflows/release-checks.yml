@@ -6,7 +6,7 @@ on:
       tag:
         description: "Published release tag to verify"
         required: true
-        default: "v159.0.8154.58.14"
+        default: "v159.0.8154.112.15"
         type: string
 
 permissions:

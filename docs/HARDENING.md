@@ -5,6 +5,12 @@
 > earlier builds and dev-signed test packages; historical results are not
 > relabeled as `.14` evidence. The exact-APK procedure is in
 > `docs/testing/PRODUCTION-RUNTIME.md`.
+>
+> Pending update: `159.0.8154.112.15` (Chromium `159.0.8154.112`, Vanadium
+> `159.0.8154.112.0`, Config schema `231`, resource revision `2026-12-19.1`)
+> is an unsigned CachyOS build prepared for the signing host. It has not been
+> signed, published or runtime-tested; the `.14` evidence below is historical
+> and is not relabeled as `.15` evidence.
 
 # Hardening verification
 

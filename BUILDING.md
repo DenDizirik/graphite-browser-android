@@ -6,18 +6,18 @@ repository.
 
 ## Pinned inputs
 
-- Chromium `159.0.8154.58`
-  (`dddaafb376caed960222ec039fe068737c3bb2db`)
-- Vanadium `159.0.8154.58.0`
-  (tag object `5351876bf5400a189c6a862cae2c4022aa52f6b2`,
-  commit `f776abbd70ba23ec3f1b4943254455f288e70e02`)
+- Chromium `159.0.8154.112`
+  (`320e043c27115e490236803d38a3bac84239eff5`)
+- Vanadium `159.0.8154.112.0`
+  (tag object `9e41aa00294540698a41211287c67a04c74e287b`,
+  commit `112d89e35f651ac4d3b46d59cca592cb63f26e75`)
 - 313 Vanadium patches followed by 4 Graphite patches
-- Upstream Config schema version 229 (`proto_config`/Vanadium Config)
-- Graphite Config resource revision `2026-12-09.1`, fixed in
+- Upstream Config schema version 231 (`proto_config`/Vanadium Config)
+- Graphite Config resource revision `2026-12-19.1`, fixed in
   `config/filter-lists.lock.json`
 
 `config/upstream.json` is the authoritative upstream source pin. The official
-Config 229 APK hash is retained only for comparison; Graphite does not embed
+Config 231 APK hash is retained only for comparison; Graphite does not embed
 that APK. The 21 fixed filter-list files and their metadata are under
 `config/filter-lists/` and `config/filter-lists.lock.json`.
 
@@ -44,7 +44,7 @@ scripts/verify-upstream.sh
 scripts/build-config.sh
 scripts/verify-config-reproducibility.sh
 
-GRAPHITE_EXT_VERSION=14 \
+GRAPHITE_EXT_VERSION=15 \
 GRAPHITE_KEYSTORE=/path/to/keystore \
 GRAPHITE_KEY_ALIAS=graphite-release \
 GRAPHITE_KEY_PASS_FILE=/path/to/passfile \
@@ -66,7 +66,7 @@ the fixed local lists with the upstream Vanadium generator and
 `scripts/build.sh` validates the generated assets against the current
 Chromium schema/reader, injects them into the unsigned APK, then signs through
 `scripts/sign-apks.sh`. The result is a self-compiled Config, not a byte copy of
-official Config 229.
+official Config 231.
 
 ## Versioning
 
@@ -74,8 +74,8 @@ official Config 229.
   `GRAPHITE_EXT_VERSION` (0..99).
 - The same numeric value is the ruleset content version, so a new APK triggers
   a ruleset reindex.
-- The upstream Config schema version is 229; the Graphite resource revision is
-  separate (`2026-12-09.1` in this cycle).
+- The upstream Config schema version is 231; the Graphite resource revision is
+  separate (`2026-12-19.1` in this cycle).
 - The browser versionCode is also the ruleset content version used by upstream
   `RulesetUpdater`.
 - Production builds must advance the versionCode and must not reuse a version

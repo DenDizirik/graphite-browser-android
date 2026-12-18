@@ -2,7 +2,7 @@
 
 Graphite compiles the 22 content-blocking assets itself with the original
 Vanadium/Chromium tools. It does **not** embed the official Vanadium Config
-229 APK and does **not** claim byte-for-byte equality with it.
+231 APK and does **not** claim byte-for-byte equality with it.
 
 ## Update model and the Config APK
 
@@ -29,8 +29,8 @@ separate and still update through Chromium's signed Component Updater.
   `components/subresource_filter/tools:ruleset_converter` from the fixed lists.
 - Total: 22 assets, embedded uncompressed in the browser APK.
 
-The upstream Config schema version remains **229**. The Graphite resource
-snapshot has its own **resource revision** (`2026-12-09.1` for this cycle),
+The upstream Config schema version remains **231**. The Graphite resource
+snapshot has its own **resource revision** (`2026-12-19.1` for this cycle),
 recorded in `config/filter-lists.lock.json`, the build manifest, the APK entry
 `graphite_config_revision`, the release manifest and the About/review metadata.
 The browser package versionCode remains the ruleset content version used by
@@ -81,7 +81,7 @@ gn gen out/Graphite
 autoninja -C out/Graphite clang_x64/ruleset_converter clang_x64/protoc \
     proto_config_generator_java
 
-scripts/build-config.sh --output-dir build/graphite-config/2026-12-09.1
+scripts/build-config.sh --output-dir build/graphite-config/2026-12-19.1
 ```
 
 The compile script records the exact tool SHA-256 values in `manifest.json`.
@@ -140,10 +140,11 @@ than the original list. `LICENSES/FILTER-LISTS.md` records the full table.
 to compare a local copy of the official artifact. Production `build.sh` does
 not read that variable and rejects Config tool overrides.
 
-## Relationship to official Config 229
+## Relationship to official Config 231
 
-The official Config 229 APK remains available as a comparison artifact. In the
-pre-rebuild comparison, `proto_config.pb2` matched exactly, 10 of 21 self-compiled
-rulesets matched, and 11 differed; the differences reflect list updates and are
-expected. Graphite's resources are identified by their own hashes and resource
-revision, not as a copy of Config 229.
+The official Config 231 APK remains available as a comparison artifact and is
+not embedded. In the earlier pre-rebuild comparison with official Config 229,
+`proto_config.pb2` matched exactly, 10 of 21 self-compiled rulesets matched, and
+11 differed; the differences reflected list updates and are expected. No new
+byte-for-byte comparison with Config 231 is claimed. Graphite's resources are
+identified by their own hashes and resource revision.

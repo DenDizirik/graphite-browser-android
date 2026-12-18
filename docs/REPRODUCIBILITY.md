@@ -16,6 +16,9 @@ preparing future evidence, not a mandatory release gate.
 - Single clean browser build: **performed** for 159 on 2026-12-09 after the
   bundled toolchain change forced a fresh output directory; build time
   15,397 s.
+- The `159.0.8154.112.15` CachyOS build reuses the preserved prior build cache
+  (incremental build) and is unsigned; it is not a second independent clean
+  build and does not establish binary reproducibility.
 - Second independent clean Chromium build: **not performed** in this cycle.
 
 The project does not claim binary reproducibility from the current evidence.

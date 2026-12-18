@@ -29,7 +29,9 @@ not claim GrapheneOS-equivalent protection on standard Android.
 7. **Exact production-APK runtime verification** is partial. The exact `.14`
    APK passed controlled content filtering, OOPIF, Wasm and seccomp checks in
    the secondary TECNO profile; regional selection, the full tracker matrix,
-   network capture and MTE were not repeated. See
+   network capture and MTE were not repeated. The unsigned
+   `159.0.8154.112.15` update has not been signed, published or runtime-tested
+   yet; `.14` results do not apply to it. See
    `docs/testing/PRODUCTION-RUNTIME.md`.
 8. **Update discovery is manual.** Graphite has no self-updater or in-app
    update check; Obtainium or GitHub Releases must be checked by the user. See

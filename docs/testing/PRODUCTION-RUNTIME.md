@@ -13,6 +13,13 @@ renderer seccomp passed. Regional selection, the full tracker matrix, network
 capture and MTE were not repeated. Runtime results from earlier builds are not
 relabeled as `.14` evidence.
 
+The next update, `159.0.8154.112.15` (Chromium `159.0.8154.112`, Vanadium
+`159.0.8154.112.0`, Config schema `231`, resource revision `2026-12-19.1`), is
+an unsigned build prepared on the CachyOS build host. It is not signed or
+published and has not been runtime-tested. Runtime verification of the exact
+signed APK is pending on the signing host; `.14` runtime results do not apply
+to `.15`.
+
 ## Source-build fail-closed check
 
 Development-signed variants from patches

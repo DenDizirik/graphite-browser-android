@@ -6,6 +6,21 @@
 > 2026-12-09. The `.13` section below is retained as historical evidence and
 > is not relabeled as a 159 result.
 
+## Pending `159.0.8154.112.15` unsigned build (not published)
+
+- Source pin: Chromium `159.0.8154.112`
+  (`320e043c27115e490236803d38a3bac84239eff5`) and Vanadium
+  `159.0.8154.112.0`
+  (tag object `9e41aa00294540698a41211287c67a04c74e287b`, commit
+  `112d89e35f651ac4d3b46d59cca592cb63f26e75`).
+- Config: schema `231`, resource revision `2026-12-19.1`, 22 assets;
+  Config compilation is 22/22 byte-identical across two independent directories.
+- Unsigned arm64-v8a APK built on the CachyOS build host for transfer to the
+  signing host.
+- Signing, final APK hash/size, runtime verification and VirusTotal reporting
+  are pending on the signing host and are not claimed here. The `.14` runtime
+  results below are not relabeled as `.15` evidence.
+
 ## Current `159.0.8154.58.14` public release
 
 - APK SHA-256:

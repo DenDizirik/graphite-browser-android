@@ -7,11 +7,11 @@ and bundles them into the browser APK. The official Config APK is not embedded.
 
 ## Upstream
 
-- Chromium `159.0.8154.58`
-  (`dddaafb376caed960222ec039fe068737c3bb2db`)
-- Vanadium `159.0.8154.58.0`
-  (tag object `5351876bf5400a189c6a862cae2c4022aa52f6b2`,
-  commit `f776abbd70ba23ec3f1b4943254455f288e70e02`)
+- Chromium `159.0.8154.112`
+  (`320e043c27115e490236803d38a3bac84239eff5`)
+- Vanadium `159.0.8154.112.0`
+  (tag object `9e41aa00294540698a41211287c67a04c74e287b`,
+  commit `112d89e35f651ac4d3b46d59cca592cb63f26e75`)
 - 313 Vanadium patches + 4 Graphite patches
 
 The Graphite patches cover application identity, branding and Android
@@ -44,8 +44,8 @@ use a Config APK.
 
 The runtime parser reads `proto_config.pb2` from the browser APK. The selected
 main and regional ruleset is passed to `RulesetService`, which indexes and
-publishes it to renderers. The upstream schema version (`229`) and the Graphite
-resource revision (`2026-12-09.1`) are recorded separately.
+publishes it to renderers. The upstream schema version (`231`) and the Graphite
+resource revision (`2026-12-19.1`) are recorded separately.
 
 ## Versioning
 
@@ -53,7 +53,7 @@ resource revision (`2026-12-09.1`) are recorded separately.
   `GRAPHITE_EXT_VERSION` (0..99).
 - The same value is used as the ruleset content version; a new APK triggers a
   reindex.
-- The upstream Config schema version (`229`) and the Graphite resource revision
+- The upstream Config schema version (`231`) and the Graphite resource revision
   are separate provenance metadata.
 - The browser versionCode is also the ruleset content version used by upstream
   `RulesetService`.

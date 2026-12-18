@@ -1,5 +1,18 @@
 # Changelog
 
+## 159.0.8154.112.15 — unsigned build pending signing
+
+- Update the source pin to Chromium `159.0.8154.112` and Vanadium
+  `159.0.8154.112.0` (tag object
+  `9e41aa00294540698a41211287c67a04c74e287b`, commit
+  `112d89e35f651ac4d3b46d59cca592cb63f26e75`).
+- Bundle self-compiled Config schema `231`, resource revision
+  `2026-12-19.1`; Config compilation is 22/22 byte-identical across two
+  independent directories.
+- Build the unsigned arm64-v8a APK on the CachyOS build host for transfer to
+  the signing host. Production signing, runtime verification and VirusTotal
+  reporting are pending and are not claimed here.
+
 ## 159.0.8154.58.14 — published
 
 - Publish the production-signed 159 release for Chromium `159.0.8154.58`

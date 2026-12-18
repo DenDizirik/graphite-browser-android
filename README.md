@@ -36,7 +36,11 @@ built-in ad and tracker blocking.
 ## Security and privacy
 
 **Planned:** Memory Tagging Extension (MTE) on compatible Android devices.
-MTE runtime verification is pending; the 159 build was runtime-tested for content filtering, OOPIF, Wasm and renderer sandboxing.
+MTE runtime verification is pending; the published 159.0.8154.58.14 build was
+runtime-tested for content filtering, OOPIF, Wasm and renderer sandboxing.
+The next update, `159.0.8154.112.15` (Chromium `159.0.8154.112`, Vanadium
+`159.0.8154.112.0`), is prepared as an unsigned build on the CachyOS build host
+and is not yet signed, published or runtime-tested.
 
 <details>
 <summary><strong>What’s ported from Vanadium</strong></summary>
