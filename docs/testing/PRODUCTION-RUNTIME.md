@@ -6,19 +6,15 @@ check is not a runtime guarantee.
 
 ## Current status
 
-The exact `159.0.8154.58.14` APK was installed in the secondary user `10` of
-the TECNO LH7n (Android 14) on 2026-12-09. The pulled-back installed APK hash
-matched the published APK. Controlled content filtering, OOPIF, Wasm and
-renderer seccomp passed. Regional selection, the full tracker matrix, network
-capture and MTE were not repeated. Runtime results from earlier builds are not
-relabeled as `.14` evidence.
+The current `159.0.8154.112.15` release is signed and published, but its exact
+signed APK has not been installed or runtime-tested.
 
-The next update, `159.0.8154.112.15` (Chromium `159.0.8154.112`, Vanadium
-`159.0.8154.112.0`, Config schema `231`, resource revision `2026-12-19.1`), is
-an unsigned build prepared on the CachyOS build host. It is not signed or
-published and has not been runtime-tested. Runtime verification of the exact
-signed APK is pending on the signing host; `.14` runtime results do not apply
-to `.15`.
+The previous exact `159.0.8154.58.14` APK was installed in the secondary user
+`10` of the TECNO LH7n (Android 14) on 2026-12-09. The pulled-back installed APK
+hash matched the published APK. Controlled content filtering, OOPIF, Wasm and
+renderer seccomp passed. Regional selection, the full tracker matrix, network
+capture and MTE were not repeated. Runtime results from earlier builds,
+including `.14`, are not relabeled as `.15` evidence.
 
 ## Source-build fail-closed check
 

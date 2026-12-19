@@ -35,12 +35,10 @@ built-in ad and tracker blocking.
 
 ## Security and privacy
 
-**Planned:** Memory Tagging Extension (MTE) on compatible Android devices.
-MTE runtime verification is pending; the published 159.0.8154.58.14 build was
-runtime-tested for content filtering, OOPIF, Wasm and renderer sandboxing.
-The next update, `159.0.8154.112.15` (Chromium `159.0.8154.112`, Vanadium
-`159.0.8154.112.0`), is prepared as an unsigned build on the CachyOS build host
-and is not yet signed, published or runtime-tested.
+The `159.0.8154.112.15` release is signed and published. Runtime verification
+of the exact `.15` APK has not been run yet; the previous `159.0.8154.58.14`
+build was runtime-tested for content filtering, OOPIF, Wasm and renderer
+sandboxing.
 
 <details>
 <summary><strong>What’s ported from Vanadium</strong></summary>
@@ -74,6 +72,7 @@ and is not yet signed, published or runtime-tested.
 
 | Public release | Chrome for Android | Delay after Chrome | Vanadium | Delay after Vanadium |
 | --- | --- | --- | --- | --- |
+| [159.0.8154.112.15](https://github.com/DenDizirik/graphite-browser-android/releases/tag/v159.0.8154.112.15) | 159.0.8154.112 | 1d 7h 17m | 159.0.8154.112.0 | 1d 2h 7m |
 | [159.0.8154.58.14](https://github.com/DenDizirik/graphite-browser-android/releases/tag/v159.0.8154.58.14) | 159.0.8154.58 | 12h 41m | 159.0.8154.58.0 | 9h 53m |
 | [158.0.8127.107.13](https://github.com/DenDizirik/graphite-browser-android/releases/tag/v158.0.8127.107.13) · **Initial release** | 158.0.8127.107 | 7d 0h 44m | 158.0.8127.107.0 | 6d 21h 23m |
 

@@ -17,8 +17,9 @@ preparing future evidence, not a mandatory release gate.
   bundled toolchain change forced a fresh output directory; build time
   15,397 s.
 - The `159.0.8154.112.15` CachyOS build reuses the preserved prior build cache
-  (incremental build) and is unsigned; it is not a second independent clean
-  build and does not establish binary reproducibility.
+  (incremental build) and was signed on the signing host after transfer; it is
+  not a second independent clean build and does not establish binary
+  reproducibility.
 - Second independent clean Chromium build: **not performed** in this cycle.
 
 The project does not claim binary reproducibility from the current evidence.

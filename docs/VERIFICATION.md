@@ -1,13 +1,22 @@
 # Verification methodology and current results
 
-> Current public release: `159.0.8154.58.14`, published 2026-12-09. The exact
-> signed APK was installed in the secondary profile of the TECNO LH7n and
-> runtime-tested for content filtering, OOPIF, Wasm and process sandboxing on
-> 2026-12-09. The `.13` section below is retained as historical evidence and
-> is not relabeled as a 159 result.
+> Current public release: `159.0.8154.112.15`, published 2026-12-19. The
+> release is production-signed, but its exact signed APK has not been
+> runtime-tested. The `.14` APK was installed in the secondary profile of the
+> TECNO LH7n and runtime-tested for content filtering, OOPIF, Wasm and process
+> sandboxing on 2026-12-09. Earlier sections are retained as historical
+> evidence and are not relabeled as `.15` results.
 
-## Pending `159.0.8154.112.15` unsigned build (not published)
+## Current `159.0.8154.112.15` public release
 
+- APK SHA-256:
+  `8002e3d86db84f4e2a32eafbf2b97df3f366c4a472a50926a0d07aff69ebef42`
+- APK size: `356913333` bytes
+- Package: `app.graphitebrowser.android`
+- versionName/versionCode: `159.0.8154.112.15` / `815412704`
+- minSdk/targetSdk: `34` / `37`; ABI: `arm64-v8a`
+- Production signer SHA-256:
+  `78300c8b338df29a4f984d38af13fce1ca02bc8e3c57da633961b3a4c7253e1a`
 - Source pin: Chromium `159.0.8154.112`
   (`320e043c27115e490236803d38a3bac84239eff5`) and Vanadium
   `159.0.8154.112.0`
@@ -15,13 +24,21 @@
   `112d89e35f651ac4d3b46d59cca592cb63f26e75`).
 - Config: schema `231`, resource revision `2026-12-19.1`, 22 assets;
   Config compilation is 22/22 byte-identical across two independent directories.
-- Unsigned arm64-v8a APK built on the CachyOS build host for transfer to the
-  signing host.
-- Signing, final APK hash/size, runtime verification and VirusTotal reporting
-  are pending on the signing host and are not claimed here. The `.14` runtime
-  results below are not relabeled as `.15` evidence.
+- Build: unsigned arm64-v8a APK built on the CachyOS build host (incremental
+  build reusing the preserved cache), then production-signed on the signing
+  host. This is not a second independent clean build and does not establish
+  binary reproducibility.
+- VirusTotal:
+  <https://www.virustotal.com/gui/file/8002e3d86db84f4e2a32eafbf2b97df3f366c4a472a50926a0d07aff69ebef42>.
+  External reputation check keyed by the APK SHA-256; it is not part of the
+  signed artifact and no result is claimed here.
+- Build commit/tag, source archive hash and manifest hash are recorded in
+  `release-manifest.json`, `SHA256SUMS` and the Git tag; they are not copied
+  here where they could drift.
+- Runtime: exact signed `.15` APK has not been installed or runtime-tested;
+  `.14` runtime results do not apply to `.15`.
 
-## Current `159.0.8154.58.14` public release
+## Previous `159.0.8154.58.14` public release (historical)
 
 - APK SHA-256:
   `3186990794f520cf4d3aaffcb09373210c89c80302fc34e28ec311bffa0d5229`
@@ -125,8 +142,9 @@ removing `proto_config.pb2` from a test APK produced a fatal
 About resource string was `Config schema version`. That build is not the
 published `.13` APK and is not a release artifact.
 
-The 159 runtime checks above cover the exact signed APK; regional ruleset
-selection, the full tracker matrix, network capture and MTE were not repeated.
+The `.14` runtime checks above cover the exact signed `.14` APK; regional
+ruleset selection, the full tracker matrix, network capture and MTE were not
+repeated, and these results do not cover `.15`.
 
 ## Automated release verification
 
@@ -157,7 +175,7 @@ selection, the full tracker matrix, network capture and MTE were not repeated.
 - **Binary evidence:** APK signature, package/version identity, hashes, ABI,
   minSdk and embedded Config resources.
 - **Runtime evidence:** device observations from earlier builds/test packages;
-  these are not attributed to `.13` unless explicitly stated.
+  these are not attributed to `.15` unless explicitly stated.
 
 Tag/metadata agreement and APK hashes do not prove that the binary is
 bit-for-bit reproducible from source. No such claim is made.

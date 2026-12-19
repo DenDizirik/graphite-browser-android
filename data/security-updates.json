@@ -2,16 +2,100 @@
   "schema_version": 1,
   "entries": [
     {
-      "chrome_version": "159.0.8154.112",
-      "chrome_released_utc": "2026-12-17T21:01:56Z",
-      "vanadium_tag": "159.0.8154.112.0",
-      "vanadium_released_utc": "2026-12-18T06:51:14Z",
+      "chrome_version": "160.0.8195.60",
+      "chrome_released_utc": "2026-12-16T18:40:36Z",
+      "vanadium_tag": null,
+      "vanadium_released_utc": null,
       "graphite_version": null,
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": "159.0.8154.112 update in progress; unsigned build prepared on CachyOS, not yet signed or published.",
+      "notes": "",
+      "chrome_channel": "early"
+    },
+    {
+      "chrome_version": "160.0.8195.35",
+      "chrome_released_utc": "2026-12-09T19:56:56Z",
+      "vanadium_tag": null,
+      "vanadium_released_utc": null,
+      "graphite_version": null,
+      "graphite_released_utc": null,
+      "build_status": "not-built",
+      "test_status": "untested",
+      "notes": "",
+      "chrome_channel": "early"
+    },
+    {
+      "chrome_version": "159.0.8154.112",
+      "chrome_released_utc": "2026-12-18T01:40:52Z",
+      "vanadium_tag": "159.0.8154.112.0",
+      "vanadium_released_utc": "2026-12-18T06:51:14Z",
+      "graphite_version": "159.0.8154.112.15",
+      "graphite_released_utc": "2026-12-19T08:58:25Z",
+      "build_status": "success",
+      "test_status": "partial",
+      "notes": "Signed and published; self-compiled Config schema 231 revision 2026-12-19.1; exact signed APK runtime verification not run.",
       "chrome_channel": "stable"
+    },
+    {
+      "chrome_version": "159.0.8154.109",
+      "chrome_released_utc": "2026-12-17T21:01:56Z",
+      "vanadium_tag": null,
+      "vanadium_released_utc": null,
+      "graphite_version": null,
+      "graphite_released_utc": null,
+      "build_status": "not-built",
+      "test_status": "untested",
+      "notes": "",
+      "chrome_channel": "early"
+    },
+    {
+      "chrome_version": "159.0.8154.108",
+      "chrome_released_utc": "2026-12-16T18:40:36Z",
+      "vanadium_tag": null,
+      "vanadium_released_utc": null,
+      "graphite_version": null,
+      "graphite_released_utc": null,
+      "build_status": "not-built",
+      "test_status": "untested",
+      "notes": "",
+      "chrome_channel": "early"
+    },
+    {
+      "chrome_version": "159.0.8154.107",
+      "chrome_released_utc": "2026-12-15T23:00:00Z",
+      "vanadium_tag": "159.0.8154.107.0",
+      "vanadium_released_utc": "2026-12-16T00:03:16Z",
+      "graphite_version": null,
+      "graphite_released_utc": null,
+      "build_status": "not-built",
+      "test_status": "untested",
+      "notes": "",
+      "chrome_channel": "stable"
+    },
+    {
+      "chrome_version": "159.0.8154.81",
+      "chrome_released_utc": "2026-12-15T19:26:26Z",
+      "vanadium_tag": null,
+      "vanadium_released_utc": null,
+      "graphite_version": null,
+      "graphite_released_utc": null,
+      "build_status": "not-built",
+      "test_status": "untested",
+      "notes": "",
+      "chrome_channel": "unknown"
+    },
+    {
+      "chrome_version": "159.0.8154.80",
+      "chrome_released_utc": "2026-12-09T19:02:18Z",
+      "vanadium_tag": null,
+      "vanadium_released_utc": null,
+      "graphite_version": null,
+      "graphite_released_utc": null,
+      "build_status": "not-built",
+      "test_status": "untested",
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "159.0.8154.58",
@@ -22,7 +106,7 @@
       "graphite_released_utc": "2026-12-09T14:26:36Z",
       "build_status": "success",
       "test_status": "partial",
-      "notes": "Full stable announcement 2026-12-09T01:45:15Z (early stable 2026-12-02). Chromium 159.0.8154.58; Vanadium 159.0.8154.58.0; self-compiled Config schema 229 revision 2026-12-09.1; exact signed APK runtime checks passed for content filter, OOPIF, Wasm and renderer seccomp; full tracker/network/MTE not run.",
+      "notes": "Chromium 159.0.8154.58; Vanadium 159.0.8154.58.0; self-compiled Config schema 229 revision 2026-12-09.1; exact signed APK runtime checks passed for content filter, OOPIF, Wasm and renderer seccomp; full tracker/network/MTE not run.",
       "chrome_channel": "stable"
     },
     {
@@ -39,7 +123,7 @@
     },
     {
       "chrome_version": "159.0.8154.18",
-      "chrome_released_utc": "2026-11-18T22:00:00Z",
+      "chrome_released_utc": "2026-11-18T18:58:56Z",
       "vanadium_tag": null,
       "vanadium_released_utc": null,
       "graphite_version": null,
@@ -48,6 +132,18 @@
       "test_status": "untested",
       "notes": "",
       "chrome_channel": "early"
+    },
+    {
+      "chrome_version": "158.0.8127.125",
+      "chrome_released_utc": "2026-12-08T21:27:11Z",
+      "vanadium_tag": null,
+      "vanadium_released_utc": null,
+      "graphite_version": null,
+      "graphite_released_utc": null,
+      "build_status": "not-built",
+      "test_status": "untested",
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "158.0.8127.108",
@@ -159,7 +255,7 @@
     },
     {
       "chrome_version": "158.0.8127.42",
-      "chrome_released_utc": "2026-11-17T19:57:34Z",
+      "chrome_released_utc": "2026-11-17T19:41:46Z",
       "vanadium_tag": "158.0.8127.42.0",
       "vanadium_released_utc": "2026-11-19T03:33:27Z",
       "graphite_version": null,
@@ -3845,7 +3941,7 @@
       "notes": "Chrome timestamp outside the fetched window."
     }
   ],
-  "generated_at_utc": "2026-12-18T23:16:43Z",
+  "generated_at_utc": "2026-12-19T08:59:43Z",
   "source": {
     "chrome": "https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Android&num=100",
     "chrome_channels": "https://versionhistory.googleapis.com/v1/chrome/platforms/android/channels/stable/versions/all/releases?filter=endtime=none",

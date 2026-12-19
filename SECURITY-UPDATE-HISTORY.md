@@ -17,10 +17,18 @@ abandoning the Vanadium patch stack; the delay is reported below.
 
 | Chromium | Chrome Stable | Vanadium | Graphite | vs Chrome | vs Vanadium | Build | Tests | Notes |
 |---|---|---|---|---|---|---|---|---|
-| 159.0.8154.112 | 2026-12-17 21:01 UTC | 159.0.8154.112.0 | — | — | — | not-built | untested | 159.0.8154.112 update in progress; unsigned build prepared on CachyOS, not yet signed or published. |
-| 159.0.8154.58 | 2026-12-09 01:45 UTC | 159.0.8154.58.0 | 159.0.8154.58.14 · 2026-12-09 14:26 UTC | 12h 41m | 9h 53m | success | partial | Full stable announcement 2026-12-09T01:45:15Z (early stable 2026-12-02). Chromium 159.0.8154.58; Vanadium 159.0.8154.58.0; self-compiled Config schema 229 revision 2026-12-09.1; exact signed APK runtime checks passed for content filter, OOPIF, Wasm and renderer seccomp; full tracker/network/MTE not run. |
+| 160.0.8195.60 | 2026-12-16 18:40 UTC (early) | pending upstream | — | — | — | not-built | untested |  |
+| 160.0.8195.35 | 2026-12-09 19:56 UTC (early) | pending upstream | — | — | — | not-built | untested |  |
+| 159.0.8154.112 | 2026-12-18 01:40 UTC | 159.0.8154.112.0 | 159.0.8154.112.15 · 2026-12-19 08:58 UTC | 1d 7h | 1d 2h | success | partial | Signed and published; self-compiled Config schema 231 revision 2026-12-19.1; exact signed APK runtime verification not run. |
+| 159.0.8154.109 | 2026-12-17 21:01 UTC (early) | pending upstream | — | — | — | not-built | untested |  |
+| 159.0.8154.108 | 2026-12-16 18:40 UTC (early) | pending upstream | — | — | — | not-built | untested |  |
+| 159.0.8154.107 | 2026-12-15 23:00 UTC | 159.0.8154.107.0 | — | — | — | not-built | untested |  |
+| 159.0.8154.81 | 2026-12-15 19:26 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
+| 159.0.8154.80 | 2026-12-09 19:02 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
+| 159.0.8154.58 | 2026-12-09 01:45 UTC | 159.0.8154.58.0 | 159.0.8154.58.14 · 2026-12-09 14:26 UTC | 12h 41m | 9h 53m | success | partial | Chromium 159.0.8154.58; Vanadium 159.0.8154.58.0; self-compiled Config schema 229 revision 2026-12-09.1; exact signed APK runtime checks passed for content filter, OOPIF, Wasm and renderer seccomp; full tracker/network/MTE not run. |
 | 159.0.8154.33 | 2026-11-24 18:12 UTC (early) | pending upstream | — | — | — | not-built | untested |  |
-| 159.0.8154.18 | 2026-11-18 22:00 UTC (early) | pending upstream | — | — | — | not-built | untested |  |
+| 159.0.8154.18 | 2026-11-18 18:58 UTC (early) | pending upstream | — | — | — | not-built | untested |  |
+| 158.0.8127.125 | 2026-12-08 21:27 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
 | 158.0.8127.108 | 2026-12-02 19:16 UTC (early) | pending upstream | — | — | — | not-built | untested |  |
 | 158.0.8127.107 | 2026-12-01 20:15 UTC | 158.0.8127.107.0 | 158.0.8127.107.13 · 2026-12-08 20:59 UTC | 7d 0h | 6d 21h | success | partial | First release with package ID app.graphitebrowser.android; self-compiled Config assets; build/verify passed; the exact .13 APK was later runtime-tested in the secondary TECNO profile for content filtering, OOPIF, Wasm and seccomp. |
 | 158.0.8127.107 | 2026-12-01 20:15 UTC | 158.0.8127.107.0 | 158.0.8127.107.9 · 2026-12-08 07:13 UTC | 6d 10h | 6d 7h | success | partial | Published single-APK release with official Config 228 assets; later replaced by self-compiled Config in the unpublished .11 candidate. |
@@ -30,7 +38,7 @@ abandoning the Vanadium patch stack; the delay is reported below.
 | 158.0.8127.92 | 2026-11-23 22:09 UTC | 158.0.8127.92.0 | — | — | — | not-built | untested |  |
 | 158.0.8127.44 | 2026-11-23 21:30 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
 | 158.0.8127.43 | 2026-11-18 18:58 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
-| 158.0.8127.42 | 2026-11-17 19:57 UTC | 158.0.8127.42.0 | — | — | — | not-built | untested |  |
+| 158.0.8127.42 | 2026-11-17 19:41 UTC | 158.0.8127.42.0 | — | — | — | not-built | untested |  |
 | 158.0.8127.36 | 2026-11-12 19:54 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
 | 158.0.8127.22 | 2026-11-04 19:01 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
 | 157.0.8103.80 | 2026-11-17 19:41 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
@@ -49,23 +57,15 @@ abandoning the Vanadium patch stack; the delay is reported below.
 | 156.0.8078.80 | 2026-11-03 21:45 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
 | 156.0.8078.79 | 2026-10-29 17:48 UTC (channel unknown) | 156.0.8078.79.0 | — | — | — | not-built | untested |  |
 | 156.0.8078.75 | 2026-10-29 17:48 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
-| 156.0.8078.74 | 2026-10-28 16:14 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
-| 156.0.8078.73 | 2026-10-27 15:59 UTC (channel unknown) | 156.0.8078.73.0 | — | — | — | not-built | untested |  |
-| 156.0.8078.49 | 2026-10-27 15:59 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
-| 156.0.8078.48 | 2026-10-22 21:30 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
-| 156.0.8078.47 | 2026-10-20 17:04 UTC (channel unknown) | 156.0.8078.47.0 | — | — | — | not-built | untested |  |
-| 156.0.8078.39 | 2026-10-14 16:53 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
-| 156.0.8078.25 | 2026-10-07 21:08 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
-| 155.0.8059.88 | 2026-10-22 20:51 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
 
-Entries shown: 40 of 340. Full data: `data/security-updates.json`.
+Entries shown: 40 of 348. Full data: `data/security-updates.json`.
 
 ## Delay summary
 
-- Completed Graphite releases: 4
-- Median delay vs Chrome: 6d 1h
+- Completed Graphite releases: 5
+- Median delay vs Chrome: 5d 16h
 - Maximum delay vs Chrome: 7d 0h
-- Median delay vs Vanadium: 5d 22h
+- Median delay vs Vanadium: 5d 12h
 - Maximum delay vs Vanadium: 6d 21h
 
 Failed or delayed releases remain in the table. Entries are never removed to

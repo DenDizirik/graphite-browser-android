@@ -52,6 +52,19 @@
       "browser_sha256": "3186990794f520cf4d3aaffcb09373210c89c80302fc34e28ec311bffa0d5229",
       "vanadium_config_version": 229,
       "vanadium_config_sha256": null
+    },
+    {
+      "graphite_version": "159.0.8154.112.15",
+      "chrome_version": "159.0.8154.112",
+      "vanadium_tag": "159.0.8154.112.0",
+      "released_utc": "2026-12-19T08:58:25Z",
+      "build_status": "success",
+      "test_status": "partial",
+      "notes": "Signed and published; self-compiled Config schema 231 revision 2026-12-19.1; exact signed APK runtime verification not run.",
+      "browser_version_code": 815412704,
+      "browser_sha256": "8002e3d86db84f4e2a32eafbf2b97df3f366c4a472a50926a0d07aff69ebef42",
+      "vanadium_config_version": 231,
+      "vanadium_config_sha256": null
     }
   ]
 }

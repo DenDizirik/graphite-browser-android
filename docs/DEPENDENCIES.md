@@ -1,6 +1,6 @@
 # Dependencies and SBOM
 
-This is a scoped inventory of the production `.14` APK. It is **not** a full
+This is a scoped inventory of the production `.15` APK. It is **not** a full
 transitive Software Bill of Materials for every Chromium third-party directory.
 The machine-readable subset is `docs/SBOM.cdx.json` (CycloneDX 1.5).
 
@@ -8,8 +8,8 @@ The machine-readable subset is `docs/SBOM.cdx.json` (CycloneDX 1.5).
 
 | Library | Purpose | Origin | Version | License |
 | --- | --- | --- | --- | --- |
-| `libchrome.so` | Chromium browser, V8, Blink, network stack, sandbox | Chromium/Vanadium | Chromium 159.0.8154.58 | BSD-3-Clause plus third-party licenses |
-| `libchromium_android_linker.so` | Chromium Android linker | Chromium | 159.0.8154.58 | BSD-3-Clause |
+| `libchrome.so` | Chromium browser, V8, Blink, network stack, sandbox | Chromium/Vanadium | Chromium 159.0.8154.112 | BSD-3-Clause plus third-party licenses |
+| `libchromium_android_linker.so` | Chromium Android linker | Chromium | 159.0.8154.112 | BSD-3-Clause |
 | `libarcore_sdk_c.so`, `libarcore_sdk_jni.so` | ARCore native bridge | Google ARCore SDK via Chromium deps | inherited | Google SDK terms |
 | `libandroidx.xr.arcore.openxr.so`, `libandroidx.xr.runtime.openxr.so` | AndroidX XR/OpenXR | AndroidX | inherited | Apache-2.0 |
 | `libimpress_api_jni.so` | Impress/XR API | Chromium dependency | inherited | BSD-style/Google terms |
@@ -23,9 +23,9 @@ target/dependency and functional audit.
 
 | Component | Version | Purpose | License |
 | --- | --- | --- | --- |
-| Chromium | 159.0.8154.58 | Browser engine | BSD-3-Clause + third-party |
-| Vanadium patches | 159.0.8154.58.0 | Hardening/privacy downstream | GPL-2.0 with upstream exceptions |
-| Graphite | 159.0.8154.58.14 | Identity/compat, single-APK Config, About | GPL-2.0-only |
+| Chromium | 159.0.8154.112 | Browser engine | BSD-3-Clause + third-party |
+| Vanadium patches | 159.0.8154.112.0 | Hardening/privacy downstream | GPL-2.0 with upstream exceptions |
+| Graphite | 159.0.8154.112.15 | Identity/compat, single-APK Config, About | GPL-2.0-only |
 | V8 | Chromium 159 | JavaScript/Wasm engine | BSD-3-Clause |
 | BoringSSL | Chromium 159 | TLS/crypto | ISC-style |
 | protobuf-javalite | 4.37.0-RC1 | Config protobuf runtime | BSD-3-Clause |
