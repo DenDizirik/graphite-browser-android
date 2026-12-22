@@ -75,21 +75,6 @@ The table keeps historical rows. Older release assets are no longer published;
 their links point to the corresponding Git tags. The
 [update history](SECURITY-UPDATE-HISTORY.md) retains the full data.
 
-## Self-built Config
-
-Graphite does not embed the official Vanadium Config APK. It compiles the 22
-`proto_config.pb2` / `unindexed_ruleset*` resources itself from fixed lists:
-
-```bash
-scripts/update-filter-lists.sh --from-dir <snapshot>   # explicit update only
-scripts/build-config.sh
-scripts/verify-config-reproducibility.sh --report /tmp/config-report.json
-```
-
-Two independent builds produce **22/22 byte-identical** resources and an
-identical manifest. The source lock records every URL, retrieval date, version,
-SHA-256, license and attribution. See [docs/CONFIG-BUILD.md](docs/CONFIG-BUILD.md).
-
 ## Known limitations
 
 - **Filter and Config updates require a new release:** GrapheneOS Vanadium
