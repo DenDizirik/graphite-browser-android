@@ -5,11 +5,6 @@
 <h1 align="center">Graphite</h1>
 
 <p align="center">
-  A security-first browser for Android with built-in privacy protections.<br>
-  Based on GrapheneOS Vanadium.
-</p>
-
-<p align="center">
   <a href="https://github.com/DenDizirik/graphite-browser-android/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/DenDizirik/graphite-browser-android?display_name=tag&sort=semver"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-GPL--2.0--only-blue"></a>
   <a href="BUILDING.md"><img alt="Android" src="https://img.shields.io/badge/Android-14%2B-green"></a>
