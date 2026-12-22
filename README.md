@@ -104,7 +104,6 @@ their links point to the corresponding Git tags. The
   targets Pixel devices only, while Graphite supports a wider range of Android
   devices.
   [See discussion](https://discuss.grapheneos.org/d/11183-vanadium-on-other-os-planned/5).
-- **Permissions and dependencies:** Some are inherited from Chromium and Vanadium.
 
 ## Credits
 
