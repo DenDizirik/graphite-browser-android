@@ -1,47 +1,35 @@
-# Graphite <version>
-
-Status: <published|review candidate|draft>
-Build commit: `<commit>`
-APK SHA-256: `<sha256>`
-Source SHA-256: `<sha256>`
-Manifest SHA-256: `<sha256>`
-VersionCode: `<code>`
-
-## Changes
-
-- <user-visible and security-relevant changes>
-
-## Config
-
-- Upstream Config schema: `<schema>`
-- Graphite Config resource revision: `<revision>`
-- Config reproducibility: `<22/22 identical|not checked>`
-
 ## VirusTotal
 
-- [VirusTotal report for the arm64-v8a APK](https://www.virustotal.com/gui/file/{sha256})
-- External reputation check keyed by the APK SHA-256; it does not replace
-  signature, manifest, source archive or Config verification.
+[VirusTotal report for the arm64-v8a APK](https://www.virustotal.com/gui/file/<apk-sha256>)
 
-## Verification
+VirusTotal is an external reputation check keyed by the APK SHA-256. It does
+not replace the APK signature, release manifest, source archive or Config
+verification.
 
-- `tests/repository-checks.sh`: <pass|fail>
-- `tests/static-checks.sh`: <pass|fail|not run>
-- `tests/release-checks.sh`: <n/n>
-- `verify-release.sh`: <pass|fail>
-- GitHub Actions run: `<url or not run>`
+## Verify with AppVerifier
 
-## Known limitations
+1. Install [AppVerifier from Accrescent](https://accrescent.app/app/dev.soupslurpr.appverifier).
+2. Copy the package name and certificate fingerprint below with the copy button.
+3. Select the downloaded APK in your file manager and choose **Share → AppVerifier**.
+4. Tap **Verify from clipboard** and check for **SUCCESS**.
 
-- <limitations for this release>
+Package name and certificate SHA-256 fingerprint:
 
-## Assets
+```text
+<package-name>
+<certificate-sha256-fingerprint>
+```
 
-- `Graphite-<version>-arm64-v8a.apk`
-- `graphite-<version>-source.tar.xz`
-- `release-manifest.json`
-- `RELEASE-NOTES.md`
-- `SHA256SUMS`
+APK SHA-256:
 
-This release is signed with the production certificate. Verify the certificate
-fingerprint in README.md and check `SHA256SUMS` before installing.
+```text
+<apk-sha256>
+```
+
+Source archive SHA-256:
+
+```text
+<source-archive-sha256>
+```
+
+<!-- scripts/publish-release.sh appends the hidden release metadata block at publication time. -->
