@@ -35,11 +35,6 @@ built-in ad and tracker blocking.
 
 ## Security and privacy
 
-The `159.0.8154.112.15` release is signed and published. Runtime verification
-of the exact `.15` APK has not been run yet; the previous `159.0.8154.58.14`
-build was runtime-tested for content filtering, OOPIF, Wasm and renderer
-sandboxing.
-
 <details>
 <summary><strong>What’s ported from Vanadium</strong></summary>
 
