@@ -62,7 +62,7 @@ built-in ad and tracker blocking.
 
 Graphite uses Vanadium's conservative built-in ad and tracker blocking by
 design, prioritizing security over aggressive filtering. This approach follows
-the security discussed by the [GrapheneOS team](https://discuss.grapheneos.org/d/19619-ad-blocking-in-vanadium/18) and the [Chromium Hardening Guide](https://rknf404.github.io/chromium-hardening-guide/#content-blocking).
+the considerations discussed by the [GrapheneOS team](https://discuss.grapheneos.org/d/19619-ad-blocking-in-vanadium/18) and the [Chromium Hardening Guide](https://rknf404.github.io/chromium-hardening-guide/#content-blocking).
 
 ## Why no extensions?
 
