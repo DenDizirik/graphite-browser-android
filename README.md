@@ -68,7 +68,7 @@ the considerations discussed by the [GrapheneOS team](https://discuss.grapheneos
 
 Graphite follows Vanadium's approach of not supporting browser extensions. Extensions introduce additional code, permissions and potential attack vectors, increasing the browser's attack surface.
 
-**Further reading:** [Vanadium developers on extensions](https://discuss.grapheneos.org/d/13520-extensions-on-vanadium/1) · [Privacy Guides discussion](https://discuss.privacyguides.net/t/questions-about-vanadium/18302) · [Chromium Hardening Guide](https://rknf404.github.io/chromium-hardening-guide/)
+**Further reading:** [Vanadium developers on extensions](https://discuss.grapheneos.org/d/13520-extensions-on-vanadium/1) · [Privacy Guides discussion](https://discuss.privacyguides.net/t/questions-about-vanadium/18302) · [Chromium Hardening Guide](https://rknf404.github.io/chromium-hardening-guide/BROWSER_SELECTION/#brave)
 
 ## Security update delays
 
