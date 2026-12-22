@@ -64,7 +64,7 @@ Graphite uses Vanadium's conservative built-in ad and tracker blocking by
 design, prioritizing security over aggressive filtering. This approach follows
 the considerations discussed by the [GrapheneOS team](https://discuss.grapheneos.org/d/19619-ad-blocking-in-vanadium/18) and the [Chromium Hardening Guide](https://rknf404.github.io/chromium-hardening-guide/#content-blocking).
 
-## Why no extensions?
+### Why no extensions?
 
 Graphite follows Vanadium's approach of not supporting browser extensions. Extensions introduce additional code, permissions and potential attack vectors, increasing the browser's attack surface.
 
