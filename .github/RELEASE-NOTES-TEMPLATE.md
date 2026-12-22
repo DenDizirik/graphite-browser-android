@@ -2,10 +2,6 @@
 
 [VirusTotal report for the arm64-v8a APK](https://www.virustotal.com/gui/file/<apk-sha256>)
 
-VirusTotal is an external reputation check keyed by the APK SHA-256. It does
-not replace the APK signature, release manifest, source archive or Config
-verification.
-
 ## Verify with AppVerifier
 
 1. Install [AppVerifier from Accrescent](https://accrescent.app/app/dev.soupslurpr.appverifier).

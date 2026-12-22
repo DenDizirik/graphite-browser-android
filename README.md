@@ -75,19 +75,6 @@ The table keeps historical rows. Older release assets are no longer published;
 their links point to the corresponding Git tags. The
 [update history](SECURITY-UPDATE-HISTORY.md) retains the full data.
 
-## Verify with AppVerifier
-
-1. Install [AppVerifier from Accrescent](https://accrescent.app/app/dev.soupslurpr.appverifier).
-2. Open the [latest release notes](https://github.com/DenDizirik/graphite-browser-android/releases/latest).
-   The notes contain Graphite's package name, the release signing certificate
-   SHA-256 fingerprint in a code block with a copy button, and a short
-   AppVerifier instruction.
-3. Copy the package name and fingerprint from the release notes.
-4. In your file manager, select the downloaded Graphite APK and choose
-   **Share → AppVerifier**.
-5. Tap **Verify from clipboard** and look for **SUCCESS** under
-   **Verification Status**.
-
 ## Self-built Config
 
 Graphite does not embed the official Vanadium Config APK. It compiles the 22

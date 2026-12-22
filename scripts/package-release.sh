@@ -167,10 +167,6 @@ cat > "$RELEASE_DIR/RELEASE-NOTES.md" <<EOF
 
 [VirusTotal report for the arm64-v8a APK]($VIRUSTOTAL_URL)
 
-VirusTotal is an external reputation check keyed by the APK SHA-256. It does
-not replace the APK signature, release manifest, source archive or Config
-verification.
-
 ## Verify with AppVerifier
 
 1. Install [AppVerifier from Accrescent](https://accrescent.app/app/dev.soupslurpr.appverifier).
