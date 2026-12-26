@@ -77,7 +77,7 @@ Graphite follows Vanadium's approach of not supporting browser extensions, as th
 ### Why Chromium instead of Firefox?
 
 GeckoView (Mozilla's Android browser engine component) has significant architectural security limitations, particularly in process sandboxing and site isolation.
-These limitations are documented by [GrapheneOS](https://grapheneos.org/usage#web-browsing), [IronFox](https://ironfoxoss.org/docs/limitations/#security), and the [Chromium Hardening Guide](https://rknf404.github.io/chromium-hardening-guide/BROWSER_SELECTION/).
+These limitations are documented by [GrapheneOS](https://grapheneos.org/usage#web-browsing:~:text=Avoid%20Gecko-based%20browsers%20like%20Firefox%20as%20they%27re%20currently%20much%20more%20vulnerable%20to%20exploitation%20and%20inherently%20add%20a%20huge%20amount%20of%20attack%20surface.), [IronFox](https://ironfoxoss.org/docs/limitations/#security), and the [Chromium Hardening Guide](https://rknf404.github.io/chromium-hardening-guide/BROWSER_SELECTION/).
 
 ## Security update delays
 
