@@ -13,9 +13,7 @@
 <p align="center">
   <a href="https://github.com/DenDizirik/graphite-browser-android/releases">GitHub Releases</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
-  <a href="docs/HARDENING.md">Hardening</a> ·
-  <a href="SECURITY.md">Security policy</a> ·
-  <a href="docs/THREAT-MODEL.md">Threat model</a>
+  <a href="docs/HARDENING.md">Hardening</a>
 </p>
 
 <p align="center">

@@ -4,10 +4,6 @@ Graphite is built from a pinned Chromium checkout with the Vanadium and
 Graphite patch series applied. Full Chromium source is not stored in this
 repository.
 
-For the release update procedure and its failure traps, see
-[`docs/MAINTAINING.md`](docs/MAINTAINING.md). The security boundaries and
-remaining limitations are in [`docs/THREAT-MODEL.md`](docs/THREAT-MODEL.md).
-
 ## Pinned inputs
 
 - Chromium `159.0.8154.112`

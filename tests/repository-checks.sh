@@ -160,7 +160,6 @@ else:
 
 for required in (
     "README.md",
-    "SECURITY.md",
     "BUILDING.md",
     "config/filter-lists.lock.json",
     "config/filter-lists.sources.json",
@@ -169,8 +168,6 @@ for required in (
     "scripts/verify-config-reproducibility.sh",
     "scripts/verify-published-release.sh",
     "tests/published-release-checks.sh",
-    "docs/THREAT-MODEL.md",
-    "docs/MAINTAINING.md",
     "docs/CONFIG-BUILD.md",
     "docs/ARCHITECTURE.md",
     "docs/HARDENING.md",

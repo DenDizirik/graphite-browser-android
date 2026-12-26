@@ -3,7 +3,7 @@
 # Create a local development signing key. This key is ONLY for development
 # builds and must never sign a published release.
 #
-# Production keys are created offline following docs/MAINTAINING.md.
+# Production keys are kept offline following docs/SIGNING.md.
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 

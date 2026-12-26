@@ -62,7 +62,7 @@ for dir in docs .github; do
     cp -a "$ROOT/$dir" "$SOURCE_STAGE/$dir"
 done
 for file in \
-    README.md BUILDING.md LICENSE NOTICE icon.png SECURITY.md \
+    README.md BUILDING.md LICENSE NOTICE icon.png \
     tests/static-checks.sh tests/repository-checks.sh \
     docs/ARCHITECTURE.md docs/HARDENING.md docs/VERIFICATION.md \
     docs/COMPONENTS.md \
@@ -73,7 +73,7 @@ done
 for dir in tests docs; do
     [[ -d "$ROOT/$dir" ]] || die "required source directory missing: $dir"
 done
-for file in README.md BUILDING.md LICENSE NOTICE icon.png SECURITY.md; do
+for file in README.md BUILDING.md LICENSE NOTICE icon.png; do
     cp "$ROOT/$file" "$SOURCE_STAGE/"
 done
 cp -a "$ROOT"/LICENSES "$SOURCE_STAGE/"

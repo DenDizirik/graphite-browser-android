@@ -9,7 +9,7 @@ import pathlib
 import subprocess
 import sys
 
-ROOT_FILES = ("README.md", "BUILDING.md", "LICENSE", "NOTICE", "icon.png", "SECURITY.md")
+ROOT_FILES = ("README.md", "BUILDING.md", "LICENSE", "NOTICE", "icon.png")
 MANAGED_DIRS = (
     "patches", "scripts", "tests", "config", "branding", "docs",
     "LICENSES", "data", ".github",
