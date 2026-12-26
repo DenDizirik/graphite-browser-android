@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Compare two unsigned build outputs for byte-for-byte reproducibility.
 # This compares native libraries and the unsigned APK; signed APKs are not
 # compared because signing output is a separate concern.

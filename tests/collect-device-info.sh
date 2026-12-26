@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Collect non-destructive device evidence for a runtime verification report.
 # Requires adb and an attached, authorised device with developer options on.
 # This script does not root the device and does not change system settings.

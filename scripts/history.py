@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
 """Maintain Graphite's upstream release and security-update history.
 
 The script uses only the Python standard library. It fetches Chrome for Android

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Verify a published GitHub release directory using only public artifacts.
 # This is intentionally separate from the build-time verifier: it does not
 # require the production keystore or a local build result.
@@ -23,7 +24,7 @@ find_tool() {
     local root
     for root in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" /usr/local/lib/android/sdk /opt/android-sdk; do
         [[ -n $root && -d $root ]] || continue
-        find "$root/build-tools" -maxdepth 2 -type f -name "$name" -perm -111 2>/dev/null | sort -V | tail -1
+        find "$root/build-tools" -maxdepth 2 -type f -name "$name" -perm /111 2>/dev/null | sort -V | tail -1
     done
 }
 
@@ -89,6 +90,11 @@ import json, os
 print(json.loads(os.environ["CONFIG_JSON"])["project"]["production_signing_cert_sha256"])
 PY
 )
+    EXPECTED_MIN_SDK=$(CONFIG_JSON="$CONFIG_JSON" python3 - <<'PY'
+import json, os
+print(json.loads(os.environ["CONFIG_JSON"])["project"]["minimum_android_sdk"])
+PY
+)
     mapfile -t META < <(python3 - "$META_FILE" <<'PY'
 import json, sys
 m = json.load(open(sys.argv[1], encoding="utf-8"))
@@ -117,13 +123,42 @@ PY
     [[ $META_SIGNER == "$PINNED_CERT" ]] \
         || die "metadata signer $META_SIGNER != pinned $PINNED_CERT"
     [[ $META_ASSETS == 22 ]] || die "metadata must list exactly 22 Config assets, found $META_ASSETS"
+    [[ $META_MIN_SDK == "$EXPECTED_MIN_SDK" ]] \
+        || die "metadata minSdk $META_MIN_SDK != pinned $EXPECTED_MIN_SDK"
+    python3 - "$META_FILE" <<'PY'
+import json, sys
+metadata = json.load(open(sys.argv[1], encoding="utf-8"))
+provenance = metadata.get("provenance")
+if provenance is not None:
+    required = (
+        "graphite_patch_series_sha256",
+        "vanadium_patch_series_sha256",
+        "toolchain_identity_sha256",
+        "config_source_lock_sha256",
+    )
+    for key in required:
+        value = provenance.get(key) if isinstance(provenance, dict) else None
+        if not isinstance(value, str) or len(value) != 64 or any(
+            c not in "0123456789abcdef" for c in value
+        ):
+            raise SystemExit(f"metadata provenance field invalid: {key}")
+    config = metadata.get("vanadium_config") or {}
+    if provenance["config_source_lock_sha256"] != config.get("source_lock_sha256"):
+        raise SystemExit("metadata provenance Config lock differs from Config metadata")
+    print("metadata provenance hashes verified")
+PY
     ACTUAL_SHA=$(sha256sum "$APK" | awk '{print $1}')
     [[ $ACTUAL_SHA == "$META_SHA" ]] || die "APK SHA-256 $ACTUAL_SHA != metadata $META_SHA"
     [[ $(stat -c%s "$APK") == "$META_SIZE" ]] || die "APK size differs from metadata"
     ACTUAL_CERT=$("$APKSIGNER" verify --print-certs "$APK" \
         | awk -F': ' '/certificate SHA-256 digest/{print $NF; exit}' | tr 'A-F' 'a-f')
     [[ $ACTUAL_CERT == "$PINNED_CERT" ]] || die "APK signer $ACTUAL_CERT is not the pinned production cert"
-    "$APKSIGNER" verify "$APK" >/dev/null || die "APK signature verification failed"
+    SIGN_VERIFY=$("$APKSIGNER" verify --verbose "$APK" 2>/dev/null) \
+        || die "APK signature verification failed"
+    grep -q '^Verified using v3 scheme (APK Signature Scheme v3): true' <<<"$SIGN_VERIFY" \
+        || die "APK Signature Scheme v3 verification is required"
+    python3 "$ROOT/scripts/audit-apk-elf.py" "$APK" >/dev/null \
+        || die "APK ELF hardening audit failed"
     BADGING=$("$AAPT2" dump badging "$APK" 2>/dev/null)
     BADGING="$BADGING" EXPECTED_PACKAGE="$EXPECTED_PACKAGE" EXPECTED_VERSION="$META_VERSION" \
         EXPECTED_CODE="$META_CODE" EXPECTED_MIN_SDK="$META_MIN_SDK" EXPECTED_ABI="$META_ABI" \
@@ -226,15 +261,33 @@ else
     warn "no release tag supplied; tag-to-commit check skipped"
 fi
 
-PINNED_CERT=$(python3 - "$ROOT/config/upstream.json" <<'PY'
-import json, sys
-print(json.load(open(sys.argv[1], encoding="utf-8"))["project"]["production_signing_cert_sha256"])
+if [[ -n $TAG ]]; then
+    CONFIG_JSON=$(git -C "$ROOT" show "$TAG:config/upstream.json" 2>/dev/null) \
+        || die "cannot read config/upstream.json at $TAG"
+else
+    CONFIG_JSON=$(cat "$UPSTREAM_CONFIG")
+fi
+mapfile -t PINNED < <(CONFIG_JSON="$CONFIG_JSON" python3 - <<'PY'
+import json, os
+project = json.loads(os.environ["CONFIG_JSON"])["project"]
+print(project["browser_package"])
+print(project["production_signing_cert_sha256"])
+print(project["minimum_android_sdk"])
 PY
 )
+[[ ${#PINNED[@]} -eq 3 ]] || die "invalid config/upstream.json project pins"
+EXPECTED_PACKAGE=${PINNED[0]}
+PINNED_CERT=${PINNED[1]}
+EXPECTED_MIN_SDK=${PINNED[2]}
 ACTUAL_CERT=$("$APKSIGNER" verify --print-certs "$APK" \
     | awk -F': ' '/certificate SHA-256 digest/{print $NF; exit}' | tr 'A-F' 'a-f')
 [[ $ACTUAL_CERT == "$PINNED_CERT" ]] || die "APK signer $ACTUAL_CERT is not the pinned production cert"
-"$APKSIGNER" verify "$APK" >/dev/null || die "APK signature verification failed"
+SIGN_VERIFY=$("$APKSIGNER" verify --verbose "$APK" 2>/dev/null) \
+    || die "APK signature verification failed"
+grep -q '^Verified using v3 scheme (APK Signature Scheme v3): true' <<<"$SIGN_VERIFY" \
+    || die "APK Signature Scheme v3 verification is required"
+python3 "$ROOT/scripts/audit-apk-elf.py" "$APK" >/dev/null \
+    || die "APK ELF hardening audit failed"
 
 python3 - "$MANIFEST" "$APK" "$SOURCE" "$TAG" <<'PY'
 import hashlib, json, pathlib, sys
@@ -249,7 +302,7 @@ PY
 
 BADGING=$("$AAPT2" dump badging "$APK" 2>/dev/null)
 # Parse with Python for a stable error message.
-BADGING="$BADGING" python3 - "$MANIFEST" <<'PY'
+BADGING="$BADGING" python3 - "$MANIFEST" "$EXPECTED_PACKAGE" "$EXPECTED_MIN_SDK" <<'PY'
 import json, os, re, sys
 m = json.load(open(sys.argv[1], encoding="utf-8"))
 bad = os.environ["BADGING"]
@@ -258,14 +311,18 @@ if not pkg:
     raise SystemExit("cannot parse APK badging")
 name, code, version = pkg.groups()
 b = m["browser"]
-if (name, int(code), version) != (b["package"], int(b["version_code"]), m["version_name"]):
+if name != sys.argv[2]:
+    raise SystemExit(f"APK package {name} != pinned {sys.argv[2]}")
+if (int(code), version) != (int(b["version_code"]), m["version_name"]):
     raise SystemExit(f"APK identity mismatch: {name} {code} {version}")
-if "native-code: 'arm64-v8a'" not in bad:
+if int(b["min_sdk"]) != int(sys.argv[3]):
+    raise SystemExit(f"manifest minSdk {b['min_sdk']} != pinned {sys.argv[3]}")
+if b.get("abi") != "arm64-v8a" or "native-code: 'arm64-v8a'" not in bad:
     raise SystemExit("APK native-code does not declare arm64-v8a")
 min_sdk = re.search(r"minSdkVersion:'([^']+)'", bad)
-if not min_sdk or int(min_sdk.group(1)) != int(b["min_sdk"]):
+if not min_sdk or int(min_sdk.group(1)) != int(sys.argv[3]):
     raise SystemExit(
-        f"APK minSdk {min_sdk.group(1) if min_sdk else '?'} != {b['min_sdk']}"
+        f"APK minSdk {min_sdk.group(1) if min_sdk else '?'} != pinned {sys.argv[3]}"
     )
 print(f"APK identity {name} {version} ({code}), minSdk {min_sdk.group(1)}, arm64-v8a")
 PY
@@ -284,8 +341,26 @@ if ident.get("version_name") != manifest.get("version_name"):
     raise SystemExit("source identity version differs from release manifest")
 if ident.get("repository_commit") != manifest.get("repository_commit"):
     raise SystemExit("source identity commit differs from release manifest")
+if manifest.get("source_key") and ident.get("source_key") != manifest.get("source_key"):
+    raise SystemExit("source identity source_key differs from release manifest")
+for field in ("provenance", "build_metadata_version"):
+    if field in manifest and ident.get(field) != manifest.get(field):
+        raise SystemExit(f"source identity {field} differs from release manifest")
 print("source identity matches release manifest")
 PY
+mkdir -p "$TMP/empty-build"
+ARCHIVE_SOURCE_KEY=$(python3 "$TMP/src/scripts/source-state.py" \
+    "$TMP/src" "$TMP/empty-build" key) \
+    || die "cannot recompute source_key from the source archive"
+MANIFEST_SOURCE_KEY=$(python3 - "$MANIFEST" <<'PY'
+import json, sys
+print(json.load(open(sys.argv[1], encoding="utf-8")).get("source_key", ""))
+PY
+)
+if [[ -n $MANIFEST_SOURCE_KEY && $ARCHIVE_SOURCE_KEY != "$MANIFEST_SOURCE_KEY" ]]; then
+    die "source archive source_key $ARCHIVE_SOURCE_KEY differs from manifest $MANIFEST_SOURCE_KEY"
+fi
+info "source archive source_key matches the release manifest"
 python3 "$ROOT/scripts/source-archive.py" verify "$TMP/src" \
     --repo "$ROOT" --commit "$MANIFEST_COMMIT" \
     || die "source archive contents do not match the claimed Git commit"
@@ -300,8 +375,63 @@ for item in lock["lists"]:
         raise SystemExit(f"fixed list mismatch: {item['file']}")
 print(f"fixed filter lists verified: {len(lock['lists'])}")
 PY
+    LOCK_SHA=$(sha256sum "$TMP/src/config/filter-lists.lock.json" | awk '{print $1}')
+    python3 - "$MANIFEST" "$LOCK_SHA" <<'PY' \
+        || die "source archive Config lock hash differs from the release manifest"
+import json, sys
+config = json.load(open(sys.argv[1], encoding="utf-8")).get("vanadium_config") or {}
+if config.get("source_lock_sha256") != sys.argv[2]:
+    raise SystemExit(1)
+print("source archive Config lock hash matches the release manifest")
+PY
+    GRAPHITE_SERIES_SHA=$(cd "$TMP/src/patches" && sha256sum *.patch | sha256sum | cut -d' ' -f1)
+    VANADIUM_SERIES_SHA=$(cd "$TMP/src/upstream-vanadium/patches" && sha256sum *.patch | sha256sum | cut -d' ' -f1)
+    python3 - "$MANIFEST" "$GRAPHITE_SERIES_SHA" "$VANADIUM_SERIES_SHA" "$LOCK_SHA" <<'PY'
+import json, sys
+manifest = json.load(open(sys.argv[1], encoding="utf-8"))
+provenance = manifest.get("provenance")
+if provenance is None:
+    print("no provenance block in legacy manifest; patch-series binding skipped")
+    raise SystemExit(0)
+for key in provenance:
+    value = provenance.get(key)
+    if not isinstance(value, str) or len(value) != 64 or any(
+        c not in "0123456789abcdef" for c in value
+    ):
+        raise SystemExit(f"invalid provenance hash field: {key}")
+expected = {
+    "graphite_patch_series_sha256": sys.argv[2],
+    "vanadium_patch_series_sha256": sys.argv[3],
+    "config_source_lock_sha256": sys.argv[4],
+}
+for key, value in expected.items():
+    if provenance.get(key) != value:
+        raise SystemExit(f"provenance {key} does not match the source archive")
+print("source archive patch-series and Config lock provenance verified")
+PY
 else
     warn "legacy release has no config/filter-lists.lock.json; fixed-list check skipped"
+fi
+
+META_NOTE="$DIR/RELEASE-NOTES.md"
+if [[ -f $META_NOTE ]] && grep -q 'GRAPHITE-RELEASE-METADATA' "$META_NOTE"; then
+    python3 - "$META_NOTE" "$MANIFEST" <<'PY' \
+        || die "release notes hidden metadata differs from the release manifest"
+import json, pathlib, re, sys
+text = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
+manifest = json.load(open(sys.argv[2], encoding="utf-8"))
+match = re.search(r"<!--\s*GRAPHITE-RELEASE-METADATA\s*(\{.*?\})\s*-->", text, re.S)
+if not match:
+    raise SystemExit("malformed GRAPHITE-RELEASE-METADATA block")
+metadata = json.loads(match.group(1))
+for key in ("version_name", "repository_commit", "browser", "vanadium_config"):
+    if metadata.get(key) != manifest.get(key):
+        raise SystemExit(f"release notes metadata differs from manifest: {key}")
+for key in ("source_key", "provenance"):
+    if key in metadata and metadata.get(key) != manifest.get(key):
+        raise SystemExit(f"release notes metadata differs from manifest: {key}")
+print("release notes hidden metadata matches the release manifest")
+PY
 fi
 
 # Verify embedded Config assets against the release manifest when present.

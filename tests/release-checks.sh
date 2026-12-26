@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Release-verifier regression checks.
 #
 # These run the real verifier against a temporary copy of the final signed

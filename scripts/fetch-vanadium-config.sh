@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # COMPARISON ONLY: fetch and verify the official Vanadium Config APK and
 # extract its assets for diff review. Graphite's build no longer embeds these
 # bytes; scripts/build-config.sh compiles the fixed local lists instead.

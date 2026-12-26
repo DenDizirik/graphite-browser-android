@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Inspect compiled APK/native artifacts for evidence of hardening. This is
 # artifact evidence, not a runtime test.
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Lightweight repository checks. These run without a Chromium checkout and are
 # not a substitute for the build, release or runtime verification.
 
@@ -16,13 +17,21 @@ for script in "$ROOT"/scripts/*.sh "$ROOT"/tests/*.sh; do
     fi
 done
 
-for script in "$ROOT"/scripts/*.py; do
+for script in "$ROOT"/scripts/*.py "$ROOT"/tests/*.py; do
     if python3 -m py_compile "$script" 2>/dev/null; then
         ok "python syntax $(basename "$script")"
     else
         fail "python syntax $(basename "$script")"
     fi
 done
+node_bin=$(command -v node || true)
+if [[ -n $node_bin && -f "$ROOT/tests/cdp-runtime-check.mjs" ]]; then
+    if "$node_bin" --check "$ROOT/tests/cdp-runtime-check.mjs"; then
+        ok "JavaScript syntax cdp-runtime-check.mjs"
+    else
+        fail "JavaScript syntax cdp-runtime-check.mjs"
+    fi
+fi
 find "$ROOT/scripts" "$ROOT/tests" -type d -name __pycache__ -prune -exec rm -rf {} +
 
 for json in "$ROOT"/config/*.json "$ROOT"/data/*.json; do
@@ -49,6 +58,12 @@ if python3 "$ROOT/tests/terminology-checks.py"; then
     ok "terminology and Config failure-path cases"
 else
     fail "terminology and Config failure-path cases"
+fi
+
+if python3 "$ROOT/tests/apk-audit-checks.py"; then
+    ok "APK ELF audit parser cases"
+else
+    fail "APK ELF audit parser cases"
 fi
 
 if bash "$ROOT/tests/reproducibility-checks.sh"; then
@@ -145,6 +160,7 @@ else:
 
 for required in (
     "README.md",
+    "SECURITY.md",
     "BUILDING.md",
     "config/filter-lists.lock.json",
     "config/filter-lists.sources.json",
@@ -153,6 +169,8 @@ for required in (
     "scripts/verify-config-reproducibility.sh",
     "scripts/verify-published-release.sh",
     "tests/published-release-checks.sh",
+    "docs/THREAT-MODEL.md",
+    "docs/MAINTAINING.md",
     "docs/CONFIG-BUILD.md",
     "docs/ARCHITECTURE.md",
     "docs/HARDENING.md",

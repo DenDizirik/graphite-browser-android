@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Sign the browser APK with a release identity and verify the signature.
 # This script never prints or copies the passphrase.
 

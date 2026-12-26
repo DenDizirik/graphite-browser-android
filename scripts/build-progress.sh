@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Report Ninja build progress, actions/minute and estimated remaining time.
 # State is kept per log file so repeated invocations can compute a rate.
 

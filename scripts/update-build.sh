@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Build and verify development APKs for the maintainer-reviewed pin.
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"

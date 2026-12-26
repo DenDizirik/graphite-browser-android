@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Verify package identity, ABI, signature, version code and bundled
 # content-blocking assets in the signed browser APK.
 
@@ -54,7 +55,10 @@ ACTUAL_PACKAGE=$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" <<<"$BROWSER_BAD" 
 [[ $ACTUAL_PACKAGE == "$BROWSER_PACKAGE" ]] \
     || die "browser package is $ACTUAL_PACKAGE, expected $BROWSER_PACKAGE"
 
-"$APKSIGNER" verify "$BROWSER" >/dev/null || die "invalid signature: $BROWSER"
+SIGN_VERIFY=$("$APKSIGNER" verify --verbose "$BROWSER" 2>/dev/null) \
+    || die "invalid signature: $BROWSER"
+grep -q '^Verified using v3 scheme (APK Signature Scheme v3): true' <<<"$SIGN_VERIFY" \
+    || die "APK Signature Scheme v3 verification is required: $BROWSER"
 BROWSER_CERT=$("$APKSIGNER" verify --print-certs "$BROWSER" \
     | awk -F': ' '/certificate SHA-256 digest/{print $NF; exit}' | tr 'A-F' 'a-f')
 [[ -n $BROWSER_CERT ]] || die "cannot read browser signer certificate"
@@ -132,9 +136,16 @@ BROWSER_LABEL=$(sed -n "s/^application-label:'\([^']*\)'.*/\1/p" <<<"$BROWSER_BA
     || die "browser label is '${BROWSER_LABEL:-missing}', expected 'Graphite'"
 
 MIN_SDK=$(sed -n "s/^\(minSdkVersion\|sdkVersion\):'\([^']*\)'.*/\2/p" <<<"$BROWSER_BAD" | head -1)
+EXPECTED_MIN_SDK=$(json_get project.minimum_android_sdk)
+[[ $MIN_SDK == "$EXPECTED_MIN_SDK" ]] \
+    || die "APK minSdk $MIN_SDK differs from pinned minimum_android_sdk $EXPECTED_MIN_SDK"
 VERSION_CODE=$(sed -n "s/^package:.*versionCode='\([^']*\)'.*/\1/p" <<<"$BROWSER_BAD" | head -1)
 VERSION_NAME=$(sed -n "s/^package:.*versionName='\([^']*\)'.*/\1/p" <<<"$BROWSER_BAD" | head -1)
 [[ -n $VERSION_CODE && -n $VERSION_NAME ]] || die "cannot read browser version"
+
+python3 "$ROOT/scripts/audit-apk-elf.py" "$BROWSER" >/dev/null \
+    || die "APK ELF hardening audit failed for $BROWSER"
+info "APK ELF audit passed: AArch64, NX stack, no W+X LOAD, GNU_RELRO, BIND_NOW, BTI"
 if [[ -f $BUILD_RESULT ]]; then
     [[ $VERSION_NAME == "$VERSION" ]] \
         || die "APK version $VERSION_NAME differs from build result $VERSION"
@@ -369,7 +380,14 @@ if state and identity.get("source_key") != state.get("source_key"):
 PY
     info "verified source archive layout, patches and identity"
 fi
-python3 - "$MANIFEST" "$BUILD_RESULT" "$SOURCE_ARCHIVE" <<PY
+GRAPHITE_PATCH_SERIES_SHA256=$(
+    cd "$ROOT/patches" && sha256sum *.patch | sha256sum | cut -d' ' -f1
+)
+VANADIUM_PATCH_SERIES_SHA256=$(
+    cd "$VANADIUM_DIR/patches" && sha256sum *.patch | sha256sum | cut -d' ' -f1
+)
+python3 - "$MANIFEST" "$BUILD_RESULT" "$SOURCE_ARCHIVE" \
+    "$GRAPHITE_PATCH_SERIES_SHA256" "$VANADIUM_PATCH_SERIES_SHA256" <<PY
 import hashlib
 import json
 import pathlib
@@ -411,6 +429,27 @@ if build_result.exists():
     config = state.get("vanadium_config")
     if config:
         data["vanadium_config"] = config
+    if int(state.get("build_metadata_version", 1)) >= 2:
+        provenance = state.get("provenance") or {}
+        required_provenance = (
+            "graphite_patch_series_sha256",
+            "vanadium_patch_series_sha256",
+            "toolchain_identity_sha256",
+            "config_source_lock_sha256",
+        )
+        for key in required_provenance:
+            value = provenance.get(key)
+            if not isinstance(value, str) or len(value) != 64 or any(
+                c not in "0123456789abcdef" for c in value
+            ):
+                raise SystemExit(f"build provenance field is missing or invalid: {key}")
+        if (config or {}).get("source_lock_sha256") != provenance["config_source_lock_sha256"]:
+            raise SystemExit("build provenance Config lock hash differs from the Config manifest")
+        if provenance["graphite_patch_series_sha256"] != sys.argv[4]:
+            raise SystemExit("build provenance Graphite patch-series hash differs from patches/")
+        if provenance["vanadium_patch_series_sha256"] != sys.argv[5]:
+            raise SystemExit("build provenance Vanadium patch-series hash differs from the checkout")
+        data["provenance"] = {key: provenance[key] for key in required_provenance}
 source_archive = pathlib.Path(sys.argv[3]) if sys.argv[3] else None
 if source_archive:
     data["source"] = {

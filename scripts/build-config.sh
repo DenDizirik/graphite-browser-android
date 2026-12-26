@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Compile the self-built Vanadium Config assets from the fixed local filter-list
 # snapshot. Uses the upstream ruleset_converter and Config generator; does not
 # fetch lists, build a Config APK, or rebuild Chromium.

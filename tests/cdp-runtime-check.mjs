@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: GPL-2.0-only
 // Minimal CDP checks for the controlled content-filter and OOPIF fixtures.
 // Requires Node 22+ (global WebSocket), a running Graphite with the
 // chrome_devtools_remote socket forwarded, and the local HTTP servers from

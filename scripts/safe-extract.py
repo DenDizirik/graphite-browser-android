@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
 """Validate a source archive before extracting it.
 
 Rejects absolute/traversal paths, links, device nodes, duplicate entries and

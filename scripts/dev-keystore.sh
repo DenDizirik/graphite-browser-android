@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Create a local development signing key. This key is ONLY for development
 # builds and must never sign a published release.
 #

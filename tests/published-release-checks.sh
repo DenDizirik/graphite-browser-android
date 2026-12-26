@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Negative and positive checks for scripts/verify-published-release.sh.
 # Operates on temporary reflink copies only.
 

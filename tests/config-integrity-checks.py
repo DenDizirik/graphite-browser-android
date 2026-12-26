@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
 """Targeted positive/negative tests for scripts/verify-config-manifest.py."""
 from __future__ import annotations
 

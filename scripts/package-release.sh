@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Prepare a release directory: signed APK, source archive, manifest, checksums
 # and release notes. This does NOT publish anything.
 
@@ -61,7 +62,7 @@ for dir in docs .github; do
     cp -a "$ROOT/$dir" "$SOURCE_STAGE/$dir"
 done
 for file in \
-    README.md BUILDING.md LICENSE NOTICE icon.png \
+    README.md BUILDING.md LICENSE NOTICE icon.png SECURITY.md \
     tests/static-checks.sh tests/repository-checks.sh \
     docs/ARCHITECTURE.md docs/HARDENING.md docs/VERIFICATION.md \
     docs/COMPONENTS.md \
@@ -72,7 +73,7 @@ done
 for dir in tests docs; do
     [[ -d "$ROOT/$dir" ]] || die "required source directory missing: $dir"
 done
-for file in README.md BUILDING.md LICENSE NOTICE icon.png; do
+for file in README.md BUILDING.md LICENSE NOTICE icon.png SECURITY.md; do
     cp "$ROOT/$file" "$SOURCE_STAGE/"
 done
 cp -a "$ROOT"/LICENSES "$SOURCE_STAGE/"
@@ -107,6 +108,10 @@ identity = {
     "source_key": state.get("source_key"),
     "vanadium_config": state.get("vanadium_config"),
 }
+if state.get("provenance"):
+    identity["provenance"] = state["provenance"]
+if state.get("build_metadata_version"):
+    identity["build_metadata_version"] = state["build_metadata_version"]
 pathlib.Path(sys.argv[2]).write_text(json.dumps(identity, indent=2) + "\n")
 PY
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
 """Unit checks for the upstream monitor comparison logic.
 
 These use synthetic data only. They do not replace the live monitor; they pin

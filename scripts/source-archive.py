@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
 """Bind a flattened source archive to the Graphite Git commit it copied."""
 from __future__ import annotations
 
@@ -8,7 +9,7 @@ import pathlib
 import subprocess
 import sys
 
-ROOT_FILES = ("README.md", "BUILDING.md", "LICENSE", "NOTICE", "icon.png")
+ROOT_FILES = ("README.md", "BUILDING.md", "LICENSE", "NOTICE", "icon.png", "SECURITY.md")
 MANAGED_DIRS = (
     "patches", "scripts", "tests", "config", "branding", "docs",
     "LICENSES", "data", ".github",

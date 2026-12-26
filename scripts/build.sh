@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Render the signed Vanadium args.gn, build the Graphite browser APK, then
 # replace its content-blocking assets with self-compiled Vanadium Config
 # resources. No Config APK is built or shipped.
@@ -220,6 +221,25 @@ fi
 # A different bundled compiler can keep the same executable path. Preserve
 # the previous output separately if its compiler or JDK identity changed.
 TOOLCHAIN=$(toolchain_identity)
+GRAPHITE_PATCH_SERIES_SHA256=$(
+    cd "$ROOT/patches" && sha256sum *.patch | sha256sum | cut -d' ' -f1
+)
+VANADIUM_PATCH_SERIES_SHA256=$(
+    cd "$VANADIUM_DIR/patches" && sha256sum *.patch | sha256sum | cut -d' ' -f1
+)
+TOOLCHAIN_IDENTITY_SHA256=$(printf '%s\n' "$TOOLCHAIN" | sha256sum | cut -d' ' -f1)
+CONFIG_SOURCE_LOCK_SHA256=$(python3 - "$CONFIG_MANIFEST" <<'PY'
+import json
+import sys
+
+with open(sys.argv[1], encoding="utf-8") as handle:
+    print(json.load(handle)["source_lock_sha256"])
+PY
+)
+for value in "$GRAPHITE_PATCH_SERIES_SHA256" "$VANADIUM_PATCH_SERIES_SHA256" \
+    "$TOOLCHAIN_IDENTITY_SHA256" "$CONFIG_SOURCE_LOCK_SHA256"; do
+    [[ $value =~ ^[0-9a-f]{64}$ ]] || die "invalid provenance hash: $value"
+done
 if [[ -f $OUT_DIR/.graphite-toolchain && $(<"$OUT_DIR/.graphite-toolchain") != "$TOOLCHAIN" ]]; then
     SAVED_OUT=$(mktemp -d "$OUT_DIR.incompatible.XXXXXXXX")
     mv "$OUT_DIR" "$SAVED_OUT/"
@@ -380,6 +400,7 @@ config = json.load(open(sys.argv[2], encoding="utf-8"))
 temporary = output.with_suffix(".tmp")
 temporary.write_text(json.dumps({
     "version_name": "$VERSION_NAME",
+    "build_metadata_version": 2,
     "browser_version_code": int(sys.argv[3]),
     "expected_browser_version_code": int(sys.argv[4]),
     "cert_digest": "$CERT_DIGEST",
@@ -390,6 +411,12 @@ temporary.write_text(json.dumps({
     "repository_dirty": bool($REPO_DIRTY),
     "out_dir": "$OUT_DIR",
     "source_key": "$SOURCE_KEY",
+    "provenance": {
+        "graphite_patch_series_sha256": "$GRAPHITE_PATCH_SERIES_SHA256",
+        "vanadium_patch_series_sha256": "$VANADIUM_PATCH_SERIES_SHA256",
+        "toolchain_identity_sha256": "$TOOLCHAIN_IDENTITY_SHA256",
+        "config_source_lock_sha256": "$CONFIG_SOURCE_LOCK_SHA256",
+    },
     "build_mode": "$MODE",
     "elapsed_seconds": $ELAPSED,
     "built_at_unix": int(time.time()),

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Phase 2 baseline: build the pinned Vanadium tree with its original package
 # identities and GN configuration, changing only the config-APK certificate
 # digest to match the locally generated development key.

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Record a distributed Graphite release in the public security history.
 # Called after GitHub publication, or manually with an explicit timestamp.
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Publish a prepared release to GitHub. Requires explicit confirmation and a
 # clean repository. Production signing must have happened before this step.
 
@@ -111,6 +112,9 @@ metadata = {
     "browser": manifest["browser"],
     "vanadium_config": manifest["vanadium_config"],
 }
+for field in ("source_key", "provenance"):
+    if field in manifest:
+        metadata[field] = manifest[field]
 if "GRAPHITE-RELEASE-METADATA" not in text:
     text = text.rstrip() + "\n\n<!-- GRAPHITE-RELEASE-METADATA\n" + json.dumps(metadata, indent=2, sort_keys=True) + "\n-->\n"
     notes.write_text(text, encoding="utf-8")

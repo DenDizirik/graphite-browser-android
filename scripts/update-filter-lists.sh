@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Explicitly update the fixed filter-list snapshot used to compile the
 # self-built Vanadium Config assets.
 #

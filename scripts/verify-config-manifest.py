@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
 """Validate a self-compiled Graphite Config manifest against the fixed lock.
 
 This is a provenance check, not a replacement for compiling the assets or for

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
 """Bind a prepared checkout to its pin, patch series and patched subprojects."""
 
 import hashlib

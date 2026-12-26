@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Prepare the approved Vanadium/Chromium pin in a persistent checkout.
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Positive/negative tests for verify-build-reproducibility.sh using dummy
 # outputs. These do not replace a real clean-build comparison.
 source "$(dirname "${BASH_SOURCE[0]}")/../scripts/lib.sh"

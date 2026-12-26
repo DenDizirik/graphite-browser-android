@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Apply Vanadium patches, then Graphite patches, with strict failure handling.
 # A failed patch aborts the whole series; nothing is skipped or weakened.
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Replace the content-blocking assets inside an unsigned browser APK with the
 # self-built assets from scripts/build-config.sh.
 #

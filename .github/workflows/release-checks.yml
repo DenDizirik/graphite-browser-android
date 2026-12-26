@@ -12,6 +12,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: release-checks-${{ inputs.tag }}
+  cancel-in-progress: false
+
 jobs:
   verify-published-release:
     runs-on: ubuntu-latest

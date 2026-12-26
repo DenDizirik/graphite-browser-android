@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Verify that the pinned upstream sources and patch series are authentic and
 # unmodified. This script never repairs or replaces anything.
 

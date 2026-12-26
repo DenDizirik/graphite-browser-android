@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Static regression checks that do not require a device.
 # These checks supplement, and never replace, runtime verification.
 
@@ -24,6 +25,12 @@ check_args 'target_cpu = "arm64"'
 check_args 'enable_android_secondary_abi = false'
 check_args 'is_debug = false'
 check_args 'v8_enable_drumbrake = true'
+check_args 'enable_vr = false'
+check_args 'enable_arcore = false'
+check_args 'enable_openxr = false'
+check_args 'enable_cardboard = false'
+check_args 'enable_remoting = false'
+check_args 'enable_reporting = false'
 
 # The compiler config must still contain Vanadium's hardening flags.
 COMPILER_GN="$CHROMIUM_DIR/vanadium/chromium_src/build/config/BUILD.gn"

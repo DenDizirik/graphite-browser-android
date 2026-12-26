@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Prepare an unsigned production build for transfer to the Linux signing host.
 # This script reads only public build metadata and the unsigned APK.
 

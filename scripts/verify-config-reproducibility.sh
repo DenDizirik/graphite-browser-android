@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Compile Config twice from the same fixed inputs in two independent empty
 # directories and compare all generated resources byte-for-byte.
 #
