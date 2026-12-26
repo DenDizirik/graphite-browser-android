@@ -5,6 +5,8 @@ split so that upstream notices are preserved:
 
 - **Graphite original work** (Graphite-specific patches, scripts and
   documentation): **GPL-2.0-only**. The full text is in [`../LICENSE`](../LICENSE).
+  Project scripts and tests carry the SPDX identifier
+  `GPL-2.0-only` in their header.
 - **Vanadium-derived portions**: GPL-2.0-only with the three compatibility
   exceptions below. The exception texts come from Vanadium and are preserved
   verbatim.

@@ -46,6 +46,12 @@ hash even when source inputs match.
 
 ## How to test a future claim
 
+The build result now records the SHA-256 of the patch-series inputs, the
+Config source lock and the Chromium toolchain identity emitted by
+`toolchain_identity()` (`provenance` block, `build_metadata_version: 2`).
+That metadata binds inputs to a build record; it is not reproducibility
+evidence. It does not change how Chromium is compiled.
+
 Build twice from the same pins in separate clean directories, with the same
 host toolchain, locale and timezone. Compare at least:
 

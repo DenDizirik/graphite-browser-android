@@ -148,6 +148,20 @@ repeated, and these results do not cover `.15`.
 
 ## Automated release verification
 
+- `scripts/audit-apk-elf.py` audits the shipped AArch64 `libchrome.so` and
+  linker library in the signed APK: ELF64/AArch64, no writable+executable
+  `LOAD` segment, non-executable GNU stack, `GNU_RELRO`, immediate binding
+  (`BIND_NOW`/`DF_1_NOW`) and AArch64 BTI. It is binary evidence, not a runtime
+  exploit test, and runs in both `verify-release.sh` and
+  `verify-published-release.sh`. The audit passed on the published `.15` APK.
+- `verify-release.sh` and the published verifier require APK Signature Scheme
+  v3, the pinned production certificate, pinned package/certificate/minSdk from
+  the tag's `config/upstream.json`, and exactly arm64-v8a native code.
+- The published verifier recomputes the source `source_key` from the source
+  archive and matches it to the release manifest, binds the archive Config lock
+  hash to `vanadium_config.source_lock_sha256`, and checks hidden release-note
+  metadata when present. Provenance blocks are validated against the archive's
+  Graphite and Vanadium patch series.
 - `scripts/publish-release.sh` stages the exact upload set, runs
   `scripts/verify-release.sh` on that directory, checks `SHA256SUMS`, and
   refuses publication unless the signed APK hash, signer, tag commit and
@@ -161,10 +175,16 @@ repeated, and these results do not cover `.15`.
   tag commit. A local build or a copy elsewhere is not accepted as evidence.
 - Provenance is recorded in `release-manifest.json` and the hidden
   `GRAPHITE-RELEASE-METADATA` block: build commit, source-lock hash, Config
-  schema/revision, APK/source hashes and signer.
+  schema/revision, APK/source hashes and signer. New builds also record a
+  `provenance` block with Graphite and Vanadium patch-series hashes, the
+  toolchain-identity hash and the Config lock hash. The `.15` release predates
+  that block; its absence is explicitly reported as legacy by the verifier,
+  not inferred as a pass.
 - No separate Sigstore or GitHub artifact attestation is published. The
   release manifest and Git tag are the current provenance record; adding a
-  second attestation service is not claimed.
+  second attestation service is not claimed. An Actions attestation of an
+  asset uploaded from a local build would not prove that Actions built the
+  binary, so no such attestation is created.
 
 ## Evidence levels
 

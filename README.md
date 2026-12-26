@@ -13,7 +13,9 @@
 <p align="center">
   <a href="https://github.com/DenDizirik/graphite-browser-android/releases">GitHub Releases</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
-  <a href="docs/HARDENING.md">Hardening</a>
+  <a href="docs/HARDENING.md">Hardening</a> ·
+  <a href="SECURITY.md">Security policy</a> ·
+  <a href="docs/THREAT-MODEL.md">Threat model</a>
 </p>
 
 <p align="center">
@@ -108,7 +110,8 @@ their links point to the corresponding Git tags. The
 
 Graphite is built on the work of the Chromium and GrapheneOS Vanadium
 communities. Content-blocking data comes from the EasyList authors and regional
-list maintainers. See [NOTICE](NOTICE), [LICENSES](LICENSES/) and
+list maintainers. License details and the project's SPDX identifiers are in
+[LICENSE](LICENSE), [NOTICE](NOTICE), [LICENSES](LICENSES/) and
 [LICENSES/THIRD_PARTY-NOTICES.md](LICENSES/THIRD_PARTY-NOTICES.md).
 
 Graphite is an independent project and is not affiliated with, endorsed by, or

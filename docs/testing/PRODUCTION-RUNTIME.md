@@ -28,6 +28,22 @@ base ruleset did not reach the page-level trigger because the freshly installed
 app was on its first-run screen. Those ruleset cases are reported as not run,
 not as a pass. These variants are not the published `.14` APK.
 
+## Automated smoke wrapper
+
+`tests/runtime-smoke.sh` automates the non-destructive part of this procedure
+for an explicitly selected device serial and secondary Android user. It verifies
+the APK SHA-256 before installation, installs with `--user`, pulls back the
+installed APK to compare its hash, launches the browser, records process status
+(`Uid`, `NoNewPrivs`, `Seccomp`) and writes a machine-readable `report.json`.
+It refuses Android user 0 unless `GRAPHITE_ALLOW_USER0=YES` is set explicitly.
+
+The wrapper records content filtering, OOPIF/site isolation, JITless/Wasm and
+MTE as **not run by this smoke script**. Use `tests/cdp-runtime-check.mjs` and
+the controlled fixtures for those checks on the exact signed APK; do not
+present smoke output as full runtime verification. The script itself requires
+a physical device or emulator and has not been tested in the current audit
+because no device was attached to the audit host.
+
 ## Preconditions
 
 - Use a disposable Android profile or a test device, not the owner's primary

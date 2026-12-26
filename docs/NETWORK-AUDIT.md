@@ -1,9 +1,12 @@
-# Network audit — Graphite 159.0.8154.58.14
+# Network audit — Graphite 159 release line
 
 Status: **scoped production audit; no hidden telemetry or Vanadium/GrapheneOS
-service dependency found.** Some first-run/OS scenarios are covered by source
-analysis and prior captured evidence rather than a new packet capture; those are
-marked explicitly.
+service dependency found.** The production capture and detailed evidence come
+from the `.14` review artifact; the public `.15` release uses the same
+Chromium/Vanadium network code and adds no network endpoint. No `.15` packet
+capture was performed, so older evidence is not relabeled. Some first-run/OS
+scenarios are covered by source analysis and prior captured evidence rather than
+a new packet capture; those are marked explicitly.
 
 ## Scope and method
 
