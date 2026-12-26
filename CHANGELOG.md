@@ -12,8 +12,14 @@
 - Build the unsigned arm64-v8a APK on the CachyOS build host, production-sign
   it on the signing host and publish the release; APK SHA-256
   `8002e3d86db84f4e2a32eafbf2b97df3f366c4a472a50926a0d07aff69ebef42`,
-  versionCode `815412704`. Exact signed-APK runtime verification has not been
-  run and no VirusTotal result is claimed here.
+  versionCode `815412704`.
+- Follow-up exact-APK runtime check on 2026-12-26 (TECNO LH7n, Android 14):
+  update over `.14` in secondary user 10 preserved `firstInstallTime`;
+  install/launch, controlled content filtering (`subresource-filter`), three
+  cross-site OOPIF targets, minimal Wasm instantiation and renderer
+  sandbox/seccomp checks passed. No VirusTotal result is claimed here;
+  regional/BFCache/full tracker/network capture/JIT-tier labels/MTE were not
+  repeated on `.15`.
 
 ## 159.0.8154.58.14 — published
 

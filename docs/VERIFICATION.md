@@ -1,11 +1,13 @@
 # Verification methodology and current results
 
-> Current public release: `159.0.8154.112.15`, published 2026-12-19. The
-> release is production-signed, but its exact signed APK has not been
-> runtime-tested. The `.14` APK was installed in the secondary profile of the
-> TECNO LH7n and runtime-tested for content filtering, OOPIF, Wasm and process
-> sandboxing on 2026-12-09. Earlier sections are retained as historical
-> evidence and are not relabeled as `.15` results.
+> Current public release: `159.0.8154.112.15`, published 2026-12-19. The exact
+> signed `.15` APK was installed and smoke-tested on the TECNO LH7n (Android 14)
+> on 2026-12-26: controlled content filtering, cross-site OOPIF, minimal Wasm
+> instantiation and renderer sandbox/seccomp checks passed. It was also installed
+> over `.14` in the secondary user without changing `firstInstallTime`. Regional
+> selection, BFCache, full tracker matrix, network capture, explicit JIT tier
+> labels and MTE were not repeated on `.15`; earlier `.14` and historical
+> evidence is not relabeled as `.15` results.
 
 ## Current `159.0.8154.112.15` public release
 
@@ -35,8 +37,17 @@
 - Build commit/tag, source archive hash and manifest hash are recorded in
   `release-manifest.json`, `SHA256SUMS` and the Git tag; they are not copied
   here where they could drift.
-- Runtime: exact signed `.15` APK has not been installed or runtime-tested;
-  `.14` runtime results do not apply to `.15`.
+- Runtime: exact signed `.15` APK installed and launched on the TECNO LH7n
+  (Android 14) on 2026-12-26. Controlled content filtering blocked
+  `/ads/cbr.js` (`blockedReason=subresource-filter`) while both controls
+  executed; OOPIF produced three cross-site iframe targets (`localhost`,
+  `lvh.me`, `localtest.me`) with the same-site iframe in the main frame tree;
+  minimal WebAssembly instantiated; sandboxed renderer UIDs were isolated with
+  `NoNewPrivs: 1`, `Seccomp: 2` and four seccomp filters. In secondary user 10,
+  `.15` installed over `.14` with `firstInstallTime` preserved; the pulled-back
+  installed APK hash matched. Regional selection, BFCache, full tracker matrix,
+  network capture, explicit JIT tier labels and MTE were not repeated on `.15`.
+  See the exact `.15` runtime section below.
 
 ## Previous `159.0.8154.58.14` public release (historical)
 
@@ -64,6 +75,39 @@
   first-run state and are reported as not run, not as a pass.
 - Reproducibility: Config is 22/22 byte-identical in independent directories;
   a full browser APK has not been proven bit-for-bit reproducible.
+
+### Exact `.15` runtime check (2026-12-26)
+
+Device: TECNO LH7n, Android 14 (API 34), arm64-v8a; test device, user 0.
+The tested APK SHA-256 matched the published APK exactly
+(`8002e3d86db84f4e2a32eafbf2b97df3f366c4a472a50926a0d07aff69ebef42`).
+
+- Install/update: `.15` installed over `.14` in secondary user 10; version
+  changed from `159.0.8154.58.14` to `159.0.8154.112.15`, `firstInstallTime`
+  remained `2026-12-09 17:12:48`, and the installed APK hash matched the
+  published APK.
+- Launch: `tests/runtime-smoke.sh` installed the exact APK in user 0, verified
+  the pulled-back installed hash, resolved and launched
+  `app.graphitebrowser.android/com.google.android.apps.chrome.Main`, and
+  recorded process evidence.
+- Controlled content filter: two controls executed (`control1=true`,
+  `control2=true`), `adScriptLoaded=false`; the server received both control
+  requests and no `/ads/cbr.js` request; CDP reported
+  `blockedReason=subresource-filter`.
+- OOPIF/site isolation: `localhost`, `lvh.me` and `localtest.me` iframes
+  appeared as three separate iframe targets; the same-site iframe remained in
+  the main target's frame tree.
+- Wasm/sandbox: a minimal WebAssembly module instantiated; the main browser
+  process and privileged process used UID `10345`, while sandboxed renderer
+  UIDs were distinct (`90000`, `90001`) with `NoNewPrivs: 1`, `Seccomp: 2` and
+  four seccomp filters.
+
+Not run on `.15`: regional ruleset selection, full tracker matrix, BFCache,
+network capture, explicit DrumBrake/Liftoff/TurboFan tier labels, MTE and a
+`localStorage` data-marker migration check. These are not inferred from `.14`
+or earlier results. The sanitized machine-readable record is
+`docs/audit/RUNTIME-159.0.8154.112.15.json`; raw smoke and CDP reports are kept
+outside the public repository in the review archive.
 
 ## Previous `.13` release (historical)
 

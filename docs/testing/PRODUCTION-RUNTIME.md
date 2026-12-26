@@ -6,8 +6,16 @@ check is not a runtime guarantee.
 
 ## Current status
 
-The current `159.0.8154.112.15` release is signed and published, but its exact
-signed APK has not been installed or runtime-tested.
+The current `159.0.8154.112.15` release is signed and published. Its exact
+signed APK was installed and runtime-smoke-tested on 2026-12-26 on the TECNO
+LH7n (Android 14): update over `.14` preserved `firstInstallTime`, installed
+hash matched, launch passed, controlled content filtering blocked
+`/ads/cbr.js` with `blockedReason=subresource-filter` while both controls
+executed, three cross-site OOPIF targets were observed with the same-site frame
+in the main frame tree, minimal Wasm instantiated, and sandboxed renderer UIDs
+had `NoNewPrivs: 1`, `Seccomp: 2` and four filters. Regional selection,
+BFCache, full tracker matrix, network capture, explicit JIT tier labels,
+`localStorage` migration marker and MTE were not repeated on `.15`.
 
 The previous exact `159.0.8154.58.14` APK was installed in the secondary user
 `10` of the TECNO LH7n (Android 14) on 2026-12-09. The pulled-back installed APK

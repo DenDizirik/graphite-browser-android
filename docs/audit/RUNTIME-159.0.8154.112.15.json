@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "tested_at": "2026-12-26",
+  "artifact": {
+    "version_name": "159.0.8154.112.15",
+    "version_code": 815412704,
+    "package": "app.graphitebrowser.android",
+    "abi": "arm64-v8a",
+    "min_sdk": 34,
+    "sha256": "8002e3d86db84f4e2a32eafbf2b97df3f366c4a472a50926a0d07aff69ebef42"
+  },
+  "environment": {
+    "device_model": "TECNO LH7n",
+    "android_release": "14",
+    "android_sdk": 34,
+    "device_type": "disposable test device"
+  },
+  "exact_signed_apk": true,
+  "results": {
+    "update_over_previous_version": {
+      "status": "PASS",
+      "previous_version": "159.0.8154.58.14",
+      "first_install_time_preserved": true,
+      "pulled_back_apk_sha256_matched": true,
+      "scope": "secondary Android user"
+    },
+    "install_launch_smoke": {
+      "status": "PASS",
+      "installed_apk_sha256_matched": true,
+      "launcher_activity": "app.graphitebrowser.android/com.google.android.apps.chrome.Main"
+    },
+    "controlled_content_filter": {
+      "status": "PASS",
+      "controls_executed": 2,
+      "ad_script_loaded": false,
+      "blocked_reason": "subresource-filter",
+      "ad_request_not_received_by_server": true
+    },
+    "oopif_site_isolation": {
+      "status": "PASS",
+      "cross_site_iframe_targets": 3,
+      "same_site_iframe_in_main_frame_tree": true
+    },
+    "wasm_instantiation": {
+      "status": "PASS",
+      "scope": "minimal module instantiated under default policy"
+    },
+    "renderer_sandbox_and_seccomp": {
+      "status": "PASS",
+      "isolated_renderer_uids_observed": true,
+      "renderer_no_new_privs": 1,
+      "renderer_seccomp": 2,
+      "renderer_seccomp_filters": 4
+    }
+  },
+  "not_run": [
+    "regional_ruleset_selection",
+    "bfcache_restore",
+    "full_tracker_matrix",
+    "network_packet_capture",
+    "explicit_wasm_jit_tier_labels",
+    "mte",
+    "localStorage_migration_marker"
+  ],
+  "notes": "Raw smoke and CDP reports are retained outside the public repository in the review archive. Earlier release results are not relabeled as results for this APK."
+}

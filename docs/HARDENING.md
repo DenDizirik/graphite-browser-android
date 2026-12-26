@@ -1,10 +1,11 @@
 > Current public release: `159.0.8154.112.15`, published 2026-12-19. The exact
-> signed `.15` APK has not been runtime-tested. Runtime and binary evidence in
-> the sections below comes from `.14` and earlier builds and is not relabeled
-> as `.15` evidence; the `.14` APK was installed in the secondary TECNO profile
-> and passed controlled content-filter, OOPIF, Wasm and seccomp checks on
-> 2026-12-09. The exact-APK procedure is in
-> `docs/testing/PRODUCTION-RUNTIME.md`.
+> signed `.15` APK was installed on the TECNO LH7n (Android 14) on 2026-12-26
+> and passed controlled content filtering, cross-site OOPIF, minimal Wasm
+> instantiation and renderer sandbox/seccomp checks; it also updated over `.14`
+> in secondary user 10 with `firstInstallTime` preserved. Regional selection,
+> BFCache, full tracker matrix, network capture, explicit JIT tier labels and
+> MTE were not repeated on `.15`; those remain historical or unverified. The
+> exact-APK procedure is in `docs/testing/PRODUCTION-RUNTIME.md`.
 
 # Hardening verification
 
