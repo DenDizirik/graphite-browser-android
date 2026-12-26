@@ -227,6 +227,7 @@ mapfile -t EXTRA < <(find "$DIR" -maxdepth 1 -type f \
     ! -name '*-source.tar.xz' \
     ! -name 'release-manifest.json' \
     ! -name 'RELEASE-NOTES.md' \
+    ! -name 'provenance.intoto.json' \
     ! -name 'SHA256SUMS' -print)
 [[ ${#EXTRA[@]} -eq 0 ]] || die "unexpected release files: ${EXTRA[*]}"
 
@@ -432,6 +433,15 @@ for key in ("source_key", "provenance"):
         raise SystemExit(f"release notes metadata differs from manifest: {key}")
 print("release notes hidden metadata matches the release manifest")
 PY
+fi
+
+if [[ -f "$DIR/provenance.intoto.json" ]]; then
+    python3 "$ROOT/scripts/provenance.py" verify \
+        --statement "$DIR/provenance.intoto.json" \
+        --release-dir "$DIR" --tag "$TAG" \
+        || die "local provenance statement does not match the release set"
+else
+    warn "release has no provenance.intoto.json; local provenance statement check skipped"
 fi
 
 # Verify embedded Config assets against the release manifest when present.

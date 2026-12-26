@@ -121,10 +121,17 @@ if "GRAPHITE-RELEASE-METADATA" not in text:
 print("release metadata block prepared")
 PY
 
+python3 "$ROOT/scripts/provenance.py" generate \
+    --release-dir "$STAGE" --tag "v$VERSION" \
+    --output "$STAGE/provenance.intoto.json"
+python3 "$ROOT/scripts/provenance.py" verify \
+    --statement "$STAGE/provenance.intoto.json" \
+    --release-dir "$STAGE" --tag "v$VERSION"
+
 (
     cd "$STAGE"
     sha256sum ./*.apk ./*.tar.xz ./release-manifest.json ./RELEASE-NOTES.md \
-        > SHA256SUMS
+        ./provenance.intoto.json > SHA256SUMS
     sha256sum -c SHA256SUMS
 )
 
@@ -147,6 +154,7 @@ gh release create "v$VERSION" \
     "$STAGE/graphite-$VERSION-source.tar.xz" \
     "$STAGE/release-manifest.json" \
     "$STAGE/RELEASE-NOTES.md" \
+    "$STAGE/provenance.intoto.json" \
     "$STAGE/SHA256SUMS" \
     --title "Graphite $VERSION" \
     --notes-file "$STAGE/RELEASE-NOTES.md" \

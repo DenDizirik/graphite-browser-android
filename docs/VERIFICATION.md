@@ -206,10 +206,24 @@ repeated, and these results do not cover `.15`.
   hash to `vanadium_config.source_lock_sha256`, and checks hidden release-note
   metadata when present. Provenance blocks are validated against the archive's
   Graphite and Vanadium patch series.
-- `scripts/publish-release.sh` stages the exact upload set, runs
-  `scripts/verify-release.sh` on that directory, checks `SHA256SUMS`, and
-  refuses publication unless the signed APK hash, signer, tag commit and
-  release metadata agree.
+- `scripts/publish-release.sh` stages the exact upload set, generates and
+  verifies `provenance.intoto.json`, checks `SHA256SUMS`, and refuses
+  publication unless the signed APK hash, signer, tag commit and release
+  metadata agree.
+- `provenance.intoto.json` is an in-toto statement with an SLSA v1-shaped
+  predicate and subjects for the APK, source archive, manifest and release
+  notes. It is self-recorded by the local build/signing pipeline and binds the
+  release to its pinned patch/Config/toolchain inputs; it is not a hosted
+  builder or Sigstore/SLSA L2/L3 attestation by itself.
+- `.github/workflows/release-attestation.yml` downloads a published release,
+  runs the public verifier, and creates GitHub-signed attestations via
+  `actions/attest` for the release assets (release-verification predicate) and
+  for the APK SBOM from the release tag. This attests that GitHub Actions
+  verified those exact bytes; it does not claim that GitHub Actions built the
+  APK. The workflow also runs on each published release.
+- `.github/workflows/scorecard.yml`, `.github/workflows/zizmor.yml`,
+  `.github/dependabot.yml` and Harden-Runner egress auditing strengthen CI
+  supply-chain checks; all workflow actions are pinned by commit SHA.
 - `.github/workflows/release-checks.yml` downloads every published asset and
   the release body, checks that the body names the manifest APK hash and the
   VirusTotal report, then runs `scripts/verify-published-release.sh` against
@@ -224,11 +238,13 @@ repeated, and these results do not cover `.15`.
   toolchain-identity hash and the Config lock hash. The `.15` release predates
   that block; its absence is explicitly reported as legacy by the verifier,
   not inferred as a pass.
-- No separate Sigstore or GitHub artifact attestation is published. The
-  release manifest and Git tag are the current provenance record; adding a
-  second attestation service is not claimed. An Actions attestation of an
-  asset uploaded from a local build would not prove that Actions built the
-  binary, so no such attestation is created.
+- No independent hosted-builder SLSA attestation is created by this repository
+  because the Chromium/APK build runs on the dedicated build host outside
+  GitHub Actions. The local `provenance.intoto.json` is self-recorded, and the
+  GitHub `release-attestation` workflow separately attests verification of the
+  published assets and the SBOM; neither is labeled as build provenance from
+  GitHub Actions. A future self-hosted Actions build workflow could produce a
+  hosted-builder attestation, but it is not claimed here.
 
 ## Evidence levels
 

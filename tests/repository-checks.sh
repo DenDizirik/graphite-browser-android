@@ -66,6 +66,12 @@ else
     fail "APK ELF audit parser cases"
 fi
 
+if python3 "$ROOT/tests/provenance-checks.py"; then
+    ok "local provenance statement cases"
+else
+    fail "local provenance statement cases"
+fi
+
 if bash "$ROOT/tests/reproducibility-checks.sh"; then
     ok "build reproducibility checker cases"
 else

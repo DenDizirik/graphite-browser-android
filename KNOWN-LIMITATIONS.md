@@ -40,7 +40,9 @@ not claim GrapheneOS-equivalent protection on standard Android.
 9. **Signing-key custody** is an operational control. The repository can pin
    the certificate and verify signatures, but cannot prove how backups are
    stored or who can access the signing host. See `docs/SIGNING.md`.
-10. **No Sigstore or GitHub artifact attestation is published.** Provenance is
-    the release manifest, tag, `SHA256SUMS` and this repository. Adding a
-    transparency-log attestation requires a GitHub Actions run or equivalent
-    signing infrastructure.
+10. **Build provenance is not independently attested by a hosted builder.**
+    The local release pipeline records `provenance.intoto.json` and manifest
+    input hashes, and GitHub Actions attests verification of published assets
+    plus the SBOM from the release tag. That is not a claim that GitHub Actions
+    built the APK; a hosted-runner SLSA build attestation would require moving
+    the build to a trusted CI/self-hosted runner. See `docs/VERIFICATION.md`.
