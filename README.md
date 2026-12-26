@@ -68,11 +68,11 @@ the considerations discussed by the [GrapheneOS team](https://discuss.grapheneos
 
 Graphite follows Vanadium's approach of not supporting browser extensions, as they increase the attack surface and can weaken site isolation and fingerprinting resistance.
 
-**Further reading:**
+See:
 - [GrapheneOS forum discussion](https://discuss.grapheneos.org/d/13520-extensions-on-vanadium/1)
 - [GrapheneOS official documentation](https://grapheneos.org/features#:~:text=Extension%20support%20isn%27t%20planned,as%20part%20of%20the%20browser)
 - [GrapheneOS developer's explanation on Hacker News](https://news.ycombinator.com/item?id=47051694#:~:text=Extensions%20greatly%20weaken%20site%20isolation,Android%20accessibility%20service%20apps.)
-- [Chromium Hardening Guide](https://rknf404.github.io/chromium-hardening-guide/#content-blocking)
+- [Chromium Hardening Guide](https://rknf404.github.io/chromium-hardening-guide/#:~:text=extensions%20are%20always%20bad)
 
 ### Why Chromium instead of Firefox?
 
