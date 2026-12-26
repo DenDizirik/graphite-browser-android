@@ -74,6 +74,11 @@ Graphite follows Vanadium's approach of not supporting browser extensions, as th
 - [GrapheneOS developer's explanation on Hacker News](https://news.ycombinator.com/item?id=47051694#:~:text=Extensions%20greatly%20weaken%20site%20isolation,Android%20accessibility%20service%20apps.)
 - [Chromium Hardening Guide](https://rknf404.github.io/chromium-hardening-guide/#content-blocking)
 
+### Why Chromium instead of Firefox?
+
+GeckoView (Mozilla's Android browser engine component) has significant architectural security limitations, particularly in process sandboxing and site isolation.
+These limitations are documented by [GrapheneOS](https://grapheneos.org/usage#web-browsing), [IronFox](https://ironfoxoss.org/docs/limitations/#security), and the [Chromium Hardening Guide](https://rknf404.github.io/chromium-hardening-guide/BROWSER_SELECTION/).
+
 ## Security update delays
 
 | Public release | Chrome for Android | Delay after Chrome | Vanadium | Delay after Vanadium |
