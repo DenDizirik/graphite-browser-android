@@ -221,6 +221,19 @@ repeated, and these results do not cover `.15`.
   for the APK SBOM from the release tag. This attests that GitHub Actions
   verified those exact bytes; it does not claim that GitHub Actions built the
   APK. The workflow also runs on each published release.
+- On 2026-12-26 workflow run `51993322969` verified the published `.15` release
+  and created both GitHub attestations. `gh attestation verify` succeeded for
+  the release-verification predicate
+  (`https://github.com/DenDizirik/graphite-browser-android/attestations/release-verification/v1`)
+  and the SBOM predicate (`https://cyclonedx.org/bom`). The `.15` release
+  predates the local `provenance.intoto.json` asset; future releases publish it.
+  Verify with:
+  ```bash
+  gh attestation verify <asset> --repo DenDizirik/graphite-browser-android \
+    --predicate-type https://github.com/DenDizirik/graphite-browser-android/attestations/release-verification/v1
+  gh attestation verify <apk> --repo DenDizirik/graphite-browser-android \
+    --predicate-type https://cyclonedx.org/bom
+  ```
 - `.github/workflows/scorecard.yml`, `.github/workflows/zizmor.yml`,
   `.github/dependabot.yml` and Harden-Runner egress auditing strengthen CI
   supply-chain checks; all workflow actions are pinned by commit SHA.

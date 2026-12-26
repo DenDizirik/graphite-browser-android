@@ -42,7 +42,8 @@ not claim GrapheneOS-equivalent protection on standard Android.
    stored or who can access the signing host. See `docs/SIGNING.md`.
 10. **Build provenance is not independently attested by a hosted builder.**
     The local release pipeline records `provenance.intoto.json` and manifest
-    input hashes, and GitHub Actions attests verification of published assets
-    plus the SBOM from the release tag. That is not a claim that GitHub Actions
-    built the APK; a hosted-runner SLSA build attestation would require moving
-    the build to a trusted CI/self-hosted runner. See `docs/VERIFICATION.md`.
+    input hashes; GitHub Actions attestations verified the published `.15`
+    assets and their SBOM on 2026-12-26. Those signatures attest verification
+    and SBOM association, not that GitHub Actions built the APK. A
+    hosted-runner SLSA build attestation would require moving the build to a
+    trusted CI/self-hosted runner. See `docs/VERIFICATION.md`.
