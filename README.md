@@ -32,7 +32,7 @@ built-in ad and tracker blocking.
   <tr>
     <td><img src="docs/screenshots/home.png?v=2" width="260" alt="Graphite new tab"></td>
     <td><img src="docs/screenshots/browsing.png?v=2" width="260" alt="Graphite browsing"></td>
-    <td><img src="docs/screenshots/settings.png?v=2" width="260" alt="Graphite settings"></td>
+    <td><img src="docs/screenshots/permissions.png" width="260" alt="Graphite site permissions"></td>
   </tr>
 </table>
 
