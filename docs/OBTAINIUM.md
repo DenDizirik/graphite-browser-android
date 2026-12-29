@@ -18,6 +18,9 @@ source archive, manifest, checksums and release notes are not installable APKs.
 1. Install Obtainium from its official source.
 2. Add the GitHub source:
    `https://github.com/DenDizirik/graphite-browser-android`
+   Obtainium infers the package ID `app.graphitebrowser.android` from
+   `android/app/build.gradle` in the repository root, without downloading the
+   APK first.
 3. If Obtainium asks for an APK asset filter, use:
    `Graphite-.*-arm64-v8a\.apk`
 4. Use the production certificate fingerprint from the release notes as the

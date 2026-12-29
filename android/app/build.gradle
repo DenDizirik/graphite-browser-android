@@ -1,0 +1,9 @@
+// Package ID metadata for Obtainium's GitHub App ID inference.
+// Graphite binaries are built from Chromium sources outside this repository;
+// this file is not used for building the app, but lets Obtainium resolve the
+// package ID without downloading the APK.
+android {
+    defaultConfig {
+        applicationId "app.graphitebrowser.android"
+    }
+}
