@@ -30,9 +30,9 @@ built-in ad and tracker blocking.
 
 <table>
   <tr>
-    <td><img src="docs/screenshots/home.png" width="260" alt="Graphite new tab"></td>
-    <td><img src="docs/screenshots/browsing.png" width="260" alt="Graphite browsing"></td>
-    <td><img src="docs/screenshots/settings.png" width="260" alt="Graphite settings"></td>
+    <td><img src="docs/screenshots/home.png?v=2" width="260" alt="Graphite new tab"></td>
+    <td><img src="docs/screenshots/browsing.png?v=2" width="260" alt="Graphite browsing"></td>
+    <td><img src="docs/screenshots/settings.png?v=2" width="260" alt="Graphite settings"></td>
   </tr>
 </table>
 
