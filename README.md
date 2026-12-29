@@ -28,6 +28,14 @@ Graphite is [Vanadium](https://github.com/GrapheneOS/Vanadium) adapted to run
 on regular Android phones. It brings over Vanadium's browser hardening and
 built-in ad and tracker blocking.
 
+<table>
+  <tr>
+    <td><img src="docs/screenshots/home.png" alt="Graphite new tab"></td>
+    <td><img src="docs/screenshots/browsing.png" alt="Graphite browsing"></td>
+    <td><img src="docs/screenshots/settings.png" alt="Graphite settings"></td>
+  </tr>
+</table>
+
 ## Security and privacy
 
 <details>

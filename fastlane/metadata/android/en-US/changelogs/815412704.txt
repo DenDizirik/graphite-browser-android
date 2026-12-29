@@ -1,0 +1,1 @@
+Graphite 159.0.8154.112.15 based on Chromium 159.0.8154.112 and Vanadium 159.0.8154.112.0. Updated bundled Config resources and Android 14+ arm64 support.

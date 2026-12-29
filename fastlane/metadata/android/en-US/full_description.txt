@@ -1,0 +1,5 @@
+Graphite is a security- and privacy-focused web browser for Android based on GrapheneOS Vanadium. It adapts Vanadium to run on regular Android devices while keeping its browser hardening and built-in ad and tracker blocking.
+
+Hardening includes JITless JavaScript execution by default, DrumBrake bounds-checked WebAssembly, origin-keyed site isolation, out-of-process iframes, isolated renderer processes and seccomp sandboxing. Telemetry, metrics, crash uploads, variations and browser update pings are disabled by default. Filter lists and Config data are compiled into a single signed APK.
+
+Graphite has no browser self-updater and no remote Config channel; updates are delivered as new signed releases. Requires Android 14 or newer on an arm64-v8a device.
