@@ -68,9 +68,8 @@ built-in ad and tracker blocking.
 
 ### Why isn't the ad blocker more aggressive?
 
-Graphite uses Vanadium's conservative built-in ad and tracker blocking by
-design, prioritizing security over aggressive filtering. This approach follows
-the considerations discussed by the [GrapheneOS team](https://discuss.grapheneos.org/d/19619-ad-blocking-in-vanadium/18) and the [Chromium Hardening Guide](https://rknf404.github.io/chromium-hardening-guide/#content-blocking).
+Graphite follows [Vanadium's approach](https://discuss.grapheneos.org/d/19619-ad-blocking-in-vanadium/18), using Chromium's built-in subresource filter to block ad and tracker requests before they load.
+This avoids third-party filtering engines and JavaScript injection, [minimizing the browser's attack surface](https://rknf404.github.io/chromium-hardening-guide/#content-blocking) at the cost of less aggressive filtering.
 
 ### Why no extensions?
 
