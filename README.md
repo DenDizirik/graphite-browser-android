@@ -88,10 +88,6 @@ These limitations are documented by [GrapheneOS](https://grapheneos.org/usage#:~
 | [159.0.8154.58.14](https://github.com/DenDizirik/graphite-browser-android/releases/tag/v159.0.8154.58.14) | 159.0.8154.58 | 12h 41m | 159.0.8154.58.0 | 9h 53m |
 | [158.0.8127.107.13](https://github.com/DenDizirik/graphite-browser-android/releases/tag/v158.0.8127.107.13) · **Initial release** | 158.0.8127.107 | 7d 0h 44m | 158.0.8127.107.0 | 6d 21h 23m |
 
-The table keeps historical rows. Older release assets are no longer published;
-their links point to the corresponding Git tags. The
-[update history](SECURITY-UPDATE-HISTORY.md) retains the full data.
-
 ## Known limitations
 
 - **Filter and Config updates require a new release:** GrapheneOS Vanadium
