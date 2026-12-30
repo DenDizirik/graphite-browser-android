@@ -45,9 +45,17 @@ expect_fail() {
 expect_ok "valid release and matching tag" "$RELEASE_DIR" "$TAG"
 expect_fail "tag points to a different commit" "$RELEASE_DIR" "v158.0.8127.107.10" "does not match"
 
-cp -a --reflink=auto "$RELEASE_DIR" "$TMP/missing-sums"
-rm -f "$TMP/missing-sums/SHA256SUMS"
-expect_fail "full release missing SHA256SUMS" "$TMP/missing-sums" "$TAG" "incomplete"
+cp -a --reflink=auto "$RELEASE_DIR" "$TMP/no-sidecars"
+rm -f "$TMP/no-sidecars/SHA256SUMS" "$TMP/no-sidecars/RELEASE-NOTES.md"
+expect_ok "full release without legacy notes and checksum sidecars" "$TMP/no-sidecars" "$TAG"
+
+cp -a --reflink=auto "$RELEASE_DIR" "$TMP/missing-manifest"
+rm -f "$TMP/missing-manifest/release-manifest.json"
+expect_fail "full release missing manifest" "$TMP/missing-manifest" "$TAG" "incomplete"
+
+cp -a --reflink=auto "$RELEASE_DIR" "$TMP/missing-source"
+find "$TMP/missing-source" -maxdepth 1 -name '*-source.tar.xz' -delete
+expect_fail "full release missing source archive" "$TMP/missing-source" "$TAG" "incomplete"
 
 cp -a --reflink=auto "$RELEASE_DIR" "$TMP/extra-file"
 printf 'unexpected\n' > "$TMP/extra-file/notes.txt"

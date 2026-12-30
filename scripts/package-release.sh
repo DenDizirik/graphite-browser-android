@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-only
-# Prepare a release directory: signed APK, source archive, manifest, checksums
-# and release notes. This does NOT publish anything.
+# Prepare a release directory: signed APK, source archive, manifest and
+# local release body. This does NOT publish anything.
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
@@ -167,7 +167,7 @@ trap - EXIT
 SOURCE_SHA=$(sha256_file "$SOURCE_TAR")
 VIRUSTOTAL_URL="https://www.virustotal.com/gui/file/$EXPECTED_BROWSER_SHA"
 
-cat > "$RELEASE_DIR/RELEASE-NOTES.md" <<EOF
+cat > "$RELEASE_DIR/release-body.md" <<EOF
 ## VirusTotal
 
 [VirusTotal report for the arm64-v8a APK]($VIRUSTOTAL_URL)
@@ -204,11 +204,6 @@ GRAPHITE_DIST_DIR="$RELEASE_DIR" \
 GRAPHITE_RESULTS_DIR="$RESULTS_DIR" \
 GRAPHITE_SOURCE_ARCHIVE="$SOURCE_TAR" \
     "$ROOT/scripts/verify-release.sh"
-
-(cd "$RELEASE_DIR" && \
-    sha256sum ./*.apk ./*.tar.xz ./release-manifest.json ./RELEASE-NOTES.md \
-        > SHA256SUMS && \
-    sha256sum -c SHA256SUMS)
 
 info "release prepared at $RELEASE_DIR"
 ls -lh "$RELEASE_DIR"

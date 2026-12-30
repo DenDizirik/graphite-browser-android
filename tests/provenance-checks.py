@@ -39,11 +39,9 @@ with tempfile.TemporaryDirectory(prefix="graphite-provenance-") as directory:
     tag = f"v{version}"
     apk = root / f"Graphite-{version}-arm64-v8a.apk"
     source = root / f"graphite-{version}-source.tar.xz"
-    notes = root / "RELEASE-NOTES.md"
     manifest_path = root / "release-manifest.json"
     apk.write_bytes(b"apk")
     source.write_bytes(b"source")
-    notes.write_text("notes\n", encoding="utf-8")
     provenance = {
         "graphite_patch_series_sha256": "1" * 64,
         "vanadium_patch_series_sha256": "2" * 64,
@@ -65,11 +63,11 @@ with tempfile.TemporaryDirectory(prefix="graphite-provenance-") as directory:
     result = run("verify", "--statement", str(root / "provenance.intoto.json"), "--release-dir", str(root), "--tag", tag)
     expect("valid provenance verifies", result.returncode == 0)
 
-    original = notes.read_bytes()
-    notes.write_bytes(original + b"tamper\n")
+    original = apk.read_bytes()
+    apk.write_bytes(original + b"tamper\n")
     result = run("verify", "--statement", str(root / "provenance.intoto.json"), "--release-dir", str(root), "--tag", tag)
     expect("tampered subject rejected", result.returncode != 0)
-    notes.write_bytes(original)
+    apk.write_bytes(original)
 
     statement_path = root / "provenance.intoto.json"
     statement = json.loads(statement_path.read_text(encoding="utf-8"))

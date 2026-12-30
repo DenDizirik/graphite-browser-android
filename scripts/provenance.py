@@ -30,7 +30,6 @@ SUBJECTS = (
     "Graphite-{version}-arm64-v8a.apk",
     "graphite-{version}-source.tar.xz",
     "release-manifest.json",
-    "RELEASE-NOTES.md",
 )
 
 

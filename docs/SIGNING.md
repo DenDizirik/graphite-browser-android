@@ -63,7 +63,6 @@ Anyone can verify a release without the private key:
 
 ```sh
 apksigner verify --print-certs Graphite-<version>-arm64-v8a.apk
-sha256sum -c SHA256SUMS
 scripts/verify-published-release.sh <release-dir> v<version>
 ```
 

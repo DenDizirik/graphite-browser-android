@@ -35,8 +35,8 @@
   External reputation check keyed by the APK SHA-256; it is not part of the
   signed artifact and no result is claimed here.
 - Build commit/tag, source archive hash and manifest hash are recorded in
-  `release-manifest.json`, `SHA256SUMS` and the Git tag; they are not copied
-  here where they could drift.
+  `release-manifest.json`, the release body metadata and the Git tag; they are
+  not copied here where they could drift.
 - Runtime: exact signed `.15` APK installed and launched on the TECNO LH7n
   (Android 14) on 2026-12-26. Controlled content filtering blocked
   `/ads/cbr.js` (`blockedReason=subresource-filter`) while both controls
@@ -65,8 +65,8 @@
   External reputation check keyed by the APK SHA-256; it is not part of the
   signed artifact.
 - Build commit/tag, source archive hash and manifest hash are recorded in
-  `release-manifest.json`, `SHA256SUMS` and the Git tag; they are not copied
-  here where they could drift.
+  `release-manifest.json`, the release body metadata and the Git tag; they are
+  not copied here where they could drift.
 - Runtime: exact APK hash matched after pull-back; controlled content filter,
   OOPIF, Wasm and renderer seccomp passed on the TECNO LH7n secondary user.
 - Fail-closed development-signed variants: missing, empty and corrupt
@@ -126,9 +126,10 @@ outside the public repository in the review archive.
   `8ea5651539c4f1d85e0af015209de0e7453cc7182b2ca6a0064e1dea7d9b6f73`
 - Manifest SHA-256:
   `8344fcb434fe42be2b93ebffe37dafba1f61829031862e0e231cd7c8ded269d3`
-- Public release assets: the APK, source archive, `release-manifest.json`,
-  `RELEASE-NOTES.md` and `SHA256SUMS`. GitHub also provides the tag's
-  **Source code (zip/tar.gz)** archives.
+- Public release assets at publication: the APK, source archive and
+  `release-manifest.json`; the legacy `RELEASE-NOTES.md` and `SHA256SUMS` assets
+  were later removed. GitHub also provides the tag's **Source code
+  (zip/tar.gz)** archives.
 - VirusTotal report:
   <https://www.virustotal.com/gui/file/2c611876b671ca6cd7cb4996611e6c1c459d2fb208703a6ac6188704e70cbdac>.
   This is an external reputation check keyed by the APK SHA-256. Results can
@@ -140,14 +141,15 @@ outside the public repository in the review archive.
   package, versionCode, minSdk, ABI, signer, Config schema/revision and all 22
   Config asset hashes.
 - Release verifier: `scripts/verify-published-release.sh` verifies the
-  `SHA256SUMS` set, manifest, source archive against the tag commit, APK
-  signature/identity, Config assets and the pinned package/certificate. It
-  fails closed if part of the full release set is missing. The metadata-only
-  path remains for older releases that do not carry the sidecar files.
-- Negative tests: `tests/published-release-checks.sh` passes 14 checks across
-  full-release and APK-only metadata paths, including a partial full-release
-  set, unexpected files, missing metadata, wrong APK hash, versionCode, Config
-  asset hash, Config revision, minSdk, missing asset and tag mismatch.
+  manifest, source archive against the tag commit, APK signature/identity,
+  Config assets and the pinned package/certificate. It fails closed if the
+  manifest or source archive is missing. Legacy `SHA256SUMS` and `RELEASE-NOTES.md`
+  files are checked only when present. The metadata-only path remains for
+  older releases that do not carry the sidecar files.
+- Negative tests: `tests/published-release-checks.sh` covers full-release and
+  APK-only metadata paths, including missing manifest/source, unexpected
+  files, missing metadata, wrong APK hash, versionCode, Config asset hash,
+  Config revision, minSdk, missing asset and tag mismatch.
 - GitHub Actions: the
   [repository checks](https://github.com/DenDizirik/graphite-browser-android/actions/workflows/repository-checks.yml)
   and
@@ -207,14 +209,15 @@ repeated, and these results do not cover `.15`.
   metadata when present. Provenance blocks are validated against the archive's
   Graphite and Vanadium patch series.
 - `scripts/publish-release.sh` stages the exact upload set, generates and
-  verifies `provenance.intoto.json`, checks `SHA256SUMS`, and refuses
-  publication unless the signed APK hash, signer, tag commit and release
-  metadata agree.
+  verifies `provenance.intoto.json`, and refuses publication unless the signed
+  APK hash, signer, tag commit and release metadata agree. `RELEASE-NOTES.md`
+  and `SHA256SUMS` are no longer generated or uploaded; the release body is
+  written from a local `release-body.md` file outside the asset set.
 - `provenance.intoto.json` is an in-toto statement with an SLSA v1-shaped
-  predicate and subjects for the APK, source archive, manifest and release
-  notes. It is self-recorded by the local build/signing pipeline and binds the
-  release to its pinned patch/Config/toolchain inputs; it is not a hosted
-  builder or Sigstore/SLSA L2/L3 attestation by itself.
+  predicate and subjects for the APK, source archive and manifest. It is
+  self-recorded by the local build/signing pipeline and binds the release to
+  its pinned patch/Config/toolchain inputs; it is not a hosted builder or
+  Sigstore/SLSA L2/L3 attestation by itself.
 - `.github/workflows/release-attestation.yml` downloads a published release,
   runs the public verifier, and creates GitHub-signed attestations via
   `actions/attest` for the release assets (release-verification predicate) and

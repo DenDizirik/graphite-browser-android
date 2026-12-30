@@ -23,8 +23,7 @@ for required in \
     "Graphite-$VERSION-arm64-v8a.apk" \
     "graphite-$VERSION-source.tar.xz" \
     "release-manifest.json" \
-    "SHA256SUMS" \
-    "RELEASE-NOTES.md"; do
+    "release-body.md"; do
     [[ -f "$RELEASE_DIR/$required" ]] || die "release file missing: $required"
 done
 EXPECTED_BROWSER_SHA=$(python3 - "$RESULTS_DIR/last-build.json" <<'PY'
@@ -87,8 +86,7 @@ for file in \
     "Graphite-$VERSION-arm64-v8a.apk" \
     "graphite-$VERSION-source.tar.xz" \
     "release-manifest.json" \
-    "RELEASE-NOTES.md" \
-    "SHA256SUMS"; do
+    "release-body.md"; do
     cp --reflink=auto "$RELEASE_DIR/$file" "$STAGE/$file"
 done
 
@@ -97,7 +95,7 @@ GRAPHITE_RESULTS_DIR="$RESULTS_DIR" \
 GRAPHITE_SOURCE_ARCHIVE="$STAGE/graphite-$VERSION-source.tar.xz" \
     "$ROOT/scripts/verify-release.sh"
 
-python3 - "$STAGE/release-manifest.json" "$STAGE/RELEASE-NOTES.md" <<'PY'
+python3 - "$STAGE/release-manifest.json" "$STAGE/release-body.md" <<'PY'
 import json, pathlib, sys
 manifest = json.load(open(sys.argv[1], encoding="utf-8"))
 notes = pathlib.Path(sys.argv[2])
@@ -128,13 +126,6 @@ python3 "$ROOT/scripts/provenance.py" verify \
     --statement "$STAGE/provenance.intoto.json" \
     --release-dir "$STAGE" --tag "v$VERSION"
 
-(
-    cd "$STAGE"
-    sha256sum ./*.apk ./*.tar.xz ./release-manifest.json ./RELEASE-NOTES.md \
-        ./provenance.intoto.json > SHA256SUMS
-    sha256sum -c SHA256SUMS
-)
-
 if (( DRY_RUN )); then
     info "dry run: verified publication set (nothing tagged or uploaded)"
     (cd "$STAGE" && sha256sum ./*)
@@ -153,11 +144,9 @@ gh release create "v$VERSION" \
     "$STAGE/Graphite-$VERSION-arm64-v8a.apk" \
     "$STAGE/graphite-$VERSION-source.tar.xz" \
     "$STAGE/release-manifest.json" \
-    "$STAGE/RELEASE-NOTES.md" \
     "$STAGE/provenance.intoto.json" \
-    "$STAGE/SHA256SUMS" \
     --title "Graphite $VERSION" \
-    --notes-file "$STAGE/RELEASE-NOTES.md" \
+    --notes-file "$STAGE/release-body.md" \
     --latest
 
 cp "$RELEASE_DIR/release-manifest.json" "$DIST_DIR/release-manifest.json"

@@ -39,12 +39,13 @@ mapfile -t APKS < <(find "$DIR" -maxdepth 1 -name 'Graphite-*-arm64-v8a.apk' -pr
 APK=${APKS[0]}
 SOURCE=$(find "$DIR" -maxdepth 1 -name '*-source.tar.xz' -print -quit)
 
-# A full release publishes the APK, source archive, manifest, release notes and
-# SHA256SUMS together. A partial set must fail closed; the metadata-only path is
-# only for releases that carry none of the full-release sidecars.
+# A full release publishes the APK, source archive and manifest together. A
+# partial set must fail closed; the metadata-only path is only for releases
+# that carry none of the full-release sidecars. Legacy SHA256SUMS and
+# RELEASE-NOTES.md assets are optional and checked only when present.
 if [[ -f $MANIFEST || -n $SOURCE || -f $DIR/SHA256SUMS ]]; then
-    [[ -f $MANIFEST && -n $SOURCE && -f $DIR/SHA256SUMS ]] \
-        || die "release set is incomplete: manifest, source archive and SHA256SUMS must be published together"
+    [[ -f $MANIFEST && -n $SOURCE ]] \
+        || die "release set is incomplete: manifest and source archive must be published together"
 fi
 
 if [[ ! -f $MANIFEST && -z $SOURCE && ! -f $DIR/SHA256SUMS ]]; then
@@ -219,7 +220,7 @@ PY
     exit 0
 fi
 
-for required in "$MANIFEST" "$SOURCE" "$DIR/SHA256SUMS" "$DIR/RELEASE-NOTES.md"; do
+for required in "$MANIFEST" "$SOURCE"; do
     [[ -f $required ]] || die "release set is incomplete: missing $(basename "$required")"
 done
 mapfile -t EXTRA < <(find "$DIR" -maxdepth 1 -type f \
@@ -231,7 +232,9 @@ mapfile -t EXTRA < <(find "$DIR" -maxdepth 1 -type f \
     ! -name 'SHA256SUMS' -print)
 [[ ${#EXTRA[@]} -eq 0 ]] || die "unexpected release files: ${EXTRA[*]}"
 
-(cd "$DIR" && sha256sum -c SHA256SUMS) || die "release checksum verification failed"
+if [[ -f "$DIR/SHA256SUMS" ]]; then
+    (cd "$DIR" && sha256sum -c SHA256SUMS) || die "release checksum verification failed"
+fi
 
 MANIFEST_COMMIT=$(python3 - "$MANIFEST" <<'PY'
 import json, sys
