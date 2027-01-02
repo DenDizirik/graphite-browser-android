@@ -75,14 +75,14 @@ See: [How Vanadium blocks ads](https://discuss.grapheneos.org/d/19619-ad-blockin
 
 Extensions add a lot of attack surface, can weaken site isolation and make your browser easier to fingerprint.
 
-See: [Extensions in Vanadium](https://discuss.grapheneos.org/d/13520-extensions-on-vanadium/1), [GrapheneOS on extension support](https://grapheneos.org/features#:~:text=Extension%20support%20isn%27t%20planned,as%20part%20of%20the%20browser), [How extensions weaken site isolation](https://news.ycombinator.com/item?id=47051694#:~:text=Extensions%20greatly%20weaken%20site%20isolation,Android%20accessibility%20service%20apps.), [Security risks of extensions](https://rknf404.github.io/chromium-hardening-guide/#:~:text=extensions%20are%20always%20bad).
+See: [Extensions in Vanadium](https://discuss.grapheneos.org/d/13520-extensions-on-vanadium/1), [GrapheneOS on extension support](https://grapheneos.org/features#:~:text=Extension%20support%20isn%27t%20planned,as%20part%20of%20the%20browser), [Security risks of extensions](https://rknf404.github.io/chromium-hardening-guide/#:~:text=extensions%20are%20always%20bad).
 
 
 ### Why Chromium instead of Firefox?
 
 On Android, Firefox's engine (GeckoView) still falls behind Chromium when it comes to sandboxing and site isolation.
 
-See: [GrapheneOS on Gecko-based browsers](https://grapheneos.org/usage#:~:text=Avoid%20Gecko%2Dbased%20browsers%20like%20Firefox%20as%20they%27re%20currently%20much%20more%20vulnerable%20to%20exploitation%20and%20inherently%20add%20a%20huge%20amount%20of%20attack%20surface), [IronFox's security limitations](https://ironfoxoss.org/docs/limitations/#:~:text=it%20should%20be%20noted%20that%20Firefox%2Dbased%20web%20browsers%2C%20including%20IronFox%2C%20have%20security%20deficiencies%20when%20compared%20to%20Chromium), [Firefox vs. Chromium on Android](https://rknf404.github.io/chromium-hardening-guide/BROWSER_SELECTION/#:~:text=Firefox%20based%20browsers%2C%20especially%20on%20Android%2C%20have%20terrible%20security).
+See: [GrapheneOS on Gecko-based browsers](https://grapheneos.org/usage#:~:text=Avoid%20Gecko%2Dbased%20browsers%20like%20Firefox%20as%20they%27re%20currently%20much%20more%20vulnerable%20to%20exploitation%20and%20inherently%20add%20a%20huge%20amount%20of%20attack%20surface), [IronFox's security limitations](https://ironfoxoss.org/docs/limitations/#:~:text=it%20should%20be%20noted%20that%20Firefox%2Dbased%20web%20browsers%2C%20including%20IronFox%2C%20have%20security%20deficiencies%20when%20compared%20to%20Chromium), [chromium-hardening-guide on Firefox](https://rknf404.github.io/chromium-hardening-guide/BROWSER_SELECTION/#:~:text=Firefox%20based%20browsers%2C%20especially%20on%20Android%2C%20have%20terrible%20security).
 
 ## Security update delays
 
