@@ -25,8 +25,7 @@
 ## What Graphite is
 
 Graphite is [Vanadium](https://github.com/GrapheneOS/Vanadium) adapted to run
-on regular Android phones. It brings over Vanadium's browser hardening and
-built-in ad and tracker blocking.
+on regular Android phones.
 
 <table>
   <tr>
